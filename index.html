@@ -18,351 +18,53 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Karla:wght@300..700&display=swap" rel="stylesheet">
-<style>
-:root{--ivory:#f7f2ea;--paper:#fffdf9;--ink:#1b1917;--char:#2b2723;--soft:#7b7064;--line:#e7ded0;--brass:#b08d57;--gold:#a5801f;--wine:#5a1d27;--green:#1f7a52;--wrap:1140px}
-*{box-sizing:border-box}html,body{margin:0}html{scroll-behavior:smooth}
-body{background:var(--ivory);color:var(--ink);font:16.5px/1.7 'Karla',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;letter-spacing:-.02em;font-variation-settings:"SOFT" 40;text-wrap:balance}
-p{text-wrap:pretty}img{display:block;max-width:100%}a{color:inherit}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 26px}.narrow{max-width:700px}
-header{position:sticky;top:0;z-index:50;background:rgba(247,242,234,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.hd{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
-.brand{font-family:'Fraunces',serif;font-size:20px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;font-weight:500;white-space:nowrap}
-.brand i{color:var(--brass);font-style:italic;letter-spacing:.03em}
-.nav{display:flex;gap:2px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;align-items:center}
-.nav a,.nav button{color:var(--soft);background:none;border:0;font:inherit;cursor:pointer;padding:9px 11px;text-decoration:none;letter-spacing:inherit}
-.nav a:hover,.nav button:hover{color:var(--ink)}
-.nav .bk{background:var(--ink);color:#fff;border-radius:2px;padding:11px 20px;margin-left:10px}
-.nav .bk:hover{background:var(--brass);color:#fff}
-.mbtn{display:none;background:none;border:1px solid var(--line);padding:9px 12px;font:inherit;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;cursor:pointer}
-.mob{display:none;border-top:1px solid var(--line);background:var(--ivory)}
-.mob.on{display:block}
-.mob .wrap{padding:10px 26px 20px}
-.mob a,.mob button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 2px;font:inherit;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--char);text-decoration:none;cursor:pointer}
-@media(max-width:900px){.nav a:not(.bk),.nav button:not(.bk){display:none}.mbtn{display:block}}
-@media(min-width:901px){.mob{display:none!important}}
-.hero{padding:72px 0 56px}
-.hero .in{display:grid;gap:36px;align-items:center}
-@media(min-width:880px){.hero .in{grid-template-columns:1.05fr .95fr;gap:64px}}
-.kick{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:700;margin-bottom:16px}
-.hero h1{font-size:clamp(40px,6.2vw,66px);line-height:1.03}
-.hero h1 em{font-style:italic;color:var(--brass)}
-.lede{color:var(--soft);font-size:18px;line-height:1.65;margin:22px 0 0;max-width:46ch}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;align-items:center}
-.btn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:2px;padding:15px 28px;font:inherit;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;font-weight:700;transition:.18s}
-.btn:hover{background:var(--brass)}
-.btn.sm{padding:12px 20px;font-size:10.5px}
-.btn.gh{background:none;color:var(--ink);border-bottom:1px solid var(--ink);border-radius:0;padding:15px 2px}
-.btn.gh:hover{color:var(--brass);border-color:var(--brass);background:none}
-.btn:disabled{opacity:.5;cursor:default}
-.heroimg{aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);background:#efe7dc}
-.heroimg img{width:100%;height:100%;object-fit:cover}
-section{padding:82px 0;border-top:1px solid var(--line)}
-.sh{margin-bottom:40px;max-width:640px}
-.sh h2{font-size:clamp(30px,4.4vw,44px);line-height:1.08}
-.sh p{color:var(--soft);margin:14px 0 0;font-size:16.5px}
-.stats{display:flex;gap:44px;flex-wrap:wrap;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
-.stats div{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:700}
-.stats b{display:block;font-family:'Fraunces',serif;font-size:34px;color:var(--ink);font-weight:400;letter-spacing:0;text-transform:none;line-height:1.1;margin-top:4px}
-.tabs{display:flex;border:1px solid var(--line);width:max-content;margin-bottom:32px;background:var(--paper)}
-.tabs button{border:0;background:none;padding:13px 26px;font:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--soft);cursor:pointer}
-.tabs button.on{background:var(--ink);color:#fff}
-.svc{position:relative;border-bottom:1px solid var(--line);padding:28px 0;isolation:isolate}
-.srow{display:grid;gap:18px}
-@media(min-width:820px){.srow{grid-template-columns:1fr 300px;gap:48px;align-items:start}}
-.svc h3{font-size:23px;margin-bottom:8px;position:relative}
-.svc p{margin:0;color:var(--soft);font-size:15.5px;line-height:1.65;max-width:62ch;position:relative}
-.svc .long{color:#8b7a6a;font-style:italic;font-size:14.5px;margin-top:10px}
-.sright{display:flex;flex-direction:column;gap:16px}
-.opts{display:flex;gap:26px}
-.opts span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:700;margin-bottom:2px}
-.opts b{font-family:'Fraunces',serif;font-size:22px;font-weight:500;line-height:1.1;color:var(--ink)}
-.ghost{position:absolute;right:0;bottom:6px;z-index:-1;font-family:'Fraunces',serif;font-size:clamp(48px,11vw,94px);line-height:.8;letter-spacing:-.04em;text-transform:uppercase;color:rgba(176,141,87,.14);font-style:italic;white-space:nowrap;pointer-events:none;user-select:none}
-.ero-panel{background:linear-gradient(180deg,#2a1116 0%,#3a131a 55%,#471820 100%);border:1px solid #471820;padding:44px 26px 24px}
-.ero-panel .kick{color:#d9a45c}
-.ero-panel .t{font-size:clamp(30px,5vw,44px);color:#f7ece2;font-style:italic}
-.ero-panel .sub{color:#c9a89a;font-size:14.5px;max-width:52ch;margin:12px 0 26px}
-.ero .svc{border-bottom-color:rgba(255,255,255,.13)}
-.ero .svc h3{color:#f7ece2}
-.ero .svc p{color:#cdb0a2}
-.ero .svc .long{color:#b69485}
-.ero .ghost{color:rgba(217,164,92,.15)}
-.ero .opts span{color:#b69485}
-.ero .opts b{color:#e8c98f}
-.ero .btn{background:#c9a227;color:#2a1116}
-.ero .btn:hover{background:#e0bb4a}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:920px){.grid{grid-template-columns:repeat(4,1fr)}}
-@media(min-width:1200px){.grid{grid-template-columns:repeat(5,1fr)}}
-.card{background:var(--paper);border:1px solid var(--line);overflow:hidden;cursor:pointer;transition:.2s}
-.card:hover{border-color:var(--brass);transform:translateY(-3px)}
-.ph{aspect-ratio:3/4;background:#efe7dc;position:relative;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover;transition:.4s}
-.card:hover .ph img{transform:scale(1.03)}
-.ph .ini{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:32px;color:#c2ab8f}
-.ph .st{position:absolute;left:0;top:0;background:rgba(27,25,23,.78);color:#f7f2ea;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;font-weight:700}
-.cb{padding:12px 13px}.cb h4{font-size:17px}.cb small{color:var(--soft);font-size:12px}
-.filter{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
-.filter select{max-width:260px}
-.prof{display:grid;gap:34px}
-@media(min-width:860px){.prof{grid-template-columns:380px 1fr;gap:56px;align-items:start}}
-.prof .ph{aspect-ratio:3/4;border:1px solid var(--line)}
-.bio{font-family:'Fraunces',serif;font-size:19px;line-height:1.72;font-style:italic;color:#3d362f;max-width:56ch}
-.pstats{display:flex;gap:34px;flex-wrap:wrap;margin:22px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.pstats div{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:700}
-.pstats b{display:block;font-family:'Fraunces',serif;font-size:22px;color:var(--ink);font-weight:400;letter-spacing:0;text-transform:none;margin-top:2px}
-.rev{border-top:1px solid var(--line)}
-.rv{padding:26px 0;border-bottom:1px solid var(--line)}
-.rv .stars{color:var(--gold);letter-spacing:.2em;font-size:13px}
-.rv p{margin:10px 0 0;font-family:'Fraunces',serif;font-size:18px;line-height:1.65;font-style:italic;color:#3d362f;max-width:62ch}
-.rv small{display:block;margin-top:10px;color:var(--soft);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
-.avg{display:flex;align-items:baseline;gap:14px;margin-bottom:24px}
-.avg b{font-family:'Fraunces',serif;font-size:44px;font-weight:400;line-height:1}
-.avg span{color:var(--soft);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
-.empty{border:1px dashed var(--line);padding:44px 26px;text-align:center;background:var(--paper)}
-.empty h3{font-size:23px;margin-bottom:8px}
-.empty p{color:var(--soft);margin:0 auto;max-width:44ch;font-size:15px}
-.q{border-bottom:1px solid var(--line)}
-.q summary{cursor:pointer;list-style:none;padding:20px 0;font-family:'Fraunces',serif;font-size:19px;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
-.q summary::-webkit-details-marker{display:none}
-.q summary:after{content:"+";color:var(--brass);font-size:22px;flex:none;line-height:1}
-.q[open] summary:after{content:"–"}
-.q p{margin:0 0 22px;color:var(--soft);font-size:15.5px;line-height:1.7;max-width:70ch}
-label{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:16px 0 6px;font-weight:700}
-input,select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:2px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink);appearance:none}
-textarea{min-height:110px;resize:vertical}
-select{background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237b7064'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
-input:focus,select:focus,textarea:focus{outline:1px solid var(--brass);border-color:var(--brass)}
-.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.frow3{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}
-.hint{font-size:12.5px;color:var(--soft);margin-top:5px}.hint b{color:var(--ink)}
-.panel{background:var(--paper);border:1px solid var(--line);padding:32px 26px}
-.note{font-size:14px;color:var(--soft);background:#f3ece1;border-left:2px solid var(--brass);padding:13px 15px;margin-top:16px;line-height:1.6}
-.note b{color:var(--ink)}
-.copy{background:#f3ece1;border:1px solid var(--line);padding:12px 13px;font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:5px}
-.copy button{border:0;background:var(--ink);color:#fff;padding:7px 12px;font-size:10px;cursor:pointer;font-weight:700;flex:none;letter-spacing:.1em;text-transform:uppercase}
-.qr{max-width:180px;margin:16px auto 0;border:1px solid var(--line);padding:9px;background:#fff}
-.back{display:inline-block;margin-bottom:18px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-decoration:none;background:none;border:0;cursor:pointer;padding:0;font-weight:700}
-.back:hover{color:var(--ink)}
-.err{background:#fbeeef;border:1px solid #e7c3c7;color:#8e2230;font-size:13.5px;padding:11px 14px;margin-top:16px;display:none}
-.err.on{display:block}
-.done{background:#eef4ef;border:1px solid #c6dccb;color:#1c5f3f;font-size:14px;padding:14px 16px;margin-top:16px;line-height:1.6}
-.done b{color:#134529}
-.stars{display:flex;gap:4px}
-.stars button{background:none;border:0;font-size:30px;line-height:1;color:#d9cfc0;cursor:pointer;padding:0 2px}
-.stars button.on{color:var(--gold)}
-.tick{width:58px;height:58px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:20px}
-footer{background:var(--paper);border-top:1px solid var(--line);color:var(--soft);padding:56px 0 44px;font-size:14px}
-.fgrid{display:grid;gap:34px}
-@media(min-width:760px){.fgrid{grid-template-columns:2fr 1fr 1fr}}
-footer .fb{font-family:'Fraunces',serif;font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:14px;font-weight:500}
-footer .fb i{color:var(--brass);font-style:italic;letter-spacing:.03em}
-footer b{color:var(--ink);font-size:11px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:10px}
-footer p{margin:0 0 10px;line-height:1.6}
-footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-footer a:hover{border-color:var(--brass)}
-.small{font-size:13.5px;color:var(--soft);line-height:1.65}
-</style>
+<link rel="stylesheet" href="sp.css">
 </head>
-<body>
+<body data-page="home">
 <header>
 <div class="wrap hd">
-<a class="brand" href="#/" data-route>Secreto <i>Placer</i></a>
+<a class="brand" href="index.html">Secreto <i>Placer</i></a>
 <nav class="nav">
-<button data-jump="services">Services</button>
-<button data-jump="therapists">Therapists</button>
-<button data-jump="reviews">Reviews</button>
-<button data-jump="faq">FAQ</button>
-<button data-jump="about">About</button>
-<button data-jump="contact">Contact</button>
-<button class="bk" data-go="#/book">Book</button>
+<a href="services.html">Services</a>
+<a href="therapists.html">Therapists</a>
+<a href="reviews.html">Reviews</a>
+<a href="faq.html">FAQ</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a class="bk" href="book.html">Book</a>
 </nav>
 <button class="mbtn" id="mbtn">Menu</button>
 </div>
 <div class="mob" id="mob"><div class="wrap">
-<button data-jump="services">Services</button>
-<button data-jump="therapists">Therapists</button>
-<button data-jump="reviews">Reviews</button>
-<button data-jump="faq">FAQ</button>
-<button data-jump="about">About</button>
-<button data-jump="contact">Contact</button>
-<button data-go="#/book">Book a session</button>
+<a href="services.html">Services</a>
+<a href="therapists.html">Therapists</a>
+<a href="reviews.html">Reviews</a>
+<a href="faq.html">FAQ</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a href="book.html">Book a session</a>
 </div></div>
 </header>
-<main id="app"></main>
+<main>
+<div class="wrap hero"><div class="in"><div><div class="kick">By appointment · All fifty states</div><h1>Private massage,<br><em>no front door.</em></h1><p class="lede">Two hundred therapists, four in every state. You pick a session, send a request, and the address arrives once it is confirmed.</p><div class="btns"><a class="btn" href="book.html">Book a session</a><a class="btn gh" href="services.html">See the services</a></div></div><div class="heroimg"><img src="girls/001.JPG" alt="Secreto Placer therapist"></div></div></div>
+<section id="about"><div class="wrap"><div class="sh"><div class="kick">About</div><h2>What this is</h2><p>Secreto Placer is a booking service, not a parlour. Everything happens at a private address, arranged between you and the therapist after the request is confirmed.</p></div><div class="small" style="max-width:66ch"><p>We keep it small on purpose. Four therapists per state, each one photographed and written up so you know who you are asking for before you ask. No call centre, no upsell, no one ringing your phone.</p><p>The catalogue is split in two. Classic work is the standard list — Swedish, deep tissue, hot stone, sports, couples, four hands. The erotic side is separate, clearly marked, and strictly 18+.</p></div><div class="stats"><div>Services<b>25</b></div><div>Therapists<b>200</b></div><div>States<b>50</b></div><div>Reply time<b>&lt; 1 hr</b></div></div></div></section>
+<section id="services"><div class="wrap"><div class="sh"><div class="kick">Services</div><h2>Twenty-five ways to book an hour</h2><p>Every session comes in 30, 60 and 90 minutes. Five below to show the shape of it.</p></div><div id="home-svc"></div><div style="margin-top:28px"><a class="btn gh" href="services.html">All 25 services</a></div></div></section>
+<section id="therapists"><div class="wrap"><div class="sh"><div class="kick">Therapists</div><h2>Four in every state</h2><p>A sample of the roster. Tap one for her photograph, description and rate card.</p></div><div class="grid" id="home-roster"></div><div style="margin-top:28px"><a class="btn gh" href="therapists.html">All 200 therapists</a></div></div></section>
+<section id="reviews"><div class="wrap"><div class="sh"><div class="kick">Reviews</div><h2>What clients say</h2><p>Every review was submitted on this site and read before publication.</p></div><div id="revlist"></div><div style="margin-top:26px"><a class="btn gh" href="reviews.html">Read or leave a review</a></div></div></section>
+<section id="faq"><div class="wrap"><div class="sh"><div class="kick">FAQ</div><h2>Questions</h2><p>The short answers.</p></div>
+<details class="q"><summary>What is Secreto Placer?</summary><p>A private massage booking service. There is no shopfront and no waiting room. You choose a service and a therapist, send a request, and the address and arrival window come back to you once it is confirmed.</p></details>
+<details class="q"><summary>How do I make a booking enquiry?</summary><p>Use the Book button at the top of any page, or tap Enquire on a service card or a therapist's profile. The form takes about a minute and nothing is charged until you have a reply.</p></details>
+<details class="q"><summary>What payment methods are accepted?</summary><p>PayPal, CashApp, Bitcoin and Ethereum. Card details are not taken on the website — payment instructions are sent to you with the confirmation reply.</p></details>
+<details class="q"><summary>How is customer privacy handled?</summary><p>Your details are used to arrange the appointment and to reply to you. They are not published, and your name and email are never shown alongside a review.</p></details>
+<div style="margin-top:26px"><a class="btn gh" href="faq.html">All fourteen questions</a></div></div></section>
+<section id="contact"><div class="wrap narrow" style="text-align:center"><div class="kick">Contact</div><h2 style="font-size:clamp(28px,4vw,40px)">One inbox, one address</h2><p class="small" style="margin:14px auto 0;max-width:44ch">Email <a href="mailto:secretoplacer7@gmail.com">secretoplacer7@gmail.com</a> or use the enquiry form.</p><div class="btns" style="justify-content:center"><a class="btn" href="contact.html">Send an enquiry</a></div></div></section>
+</main>
 <footer><div class="wrap fgrid">
-<div>
-<div class="fb">Secreto <i>Placer</i></div>
-<p>Private massage, by appointment, in all fifty states. No shopfront and no waiting room. You send a request, we reply with a time, and the address follows once it is confirmed.</p>
-<p class="small">18+ only. Every request is read by a person before it is answered.</p>
-</div>
-<div><b>Contact</b>
-<p><a href="mailto:secretoplacer7@gmail.com">secretoplacer7@gmail.com</a></p>
-<p>Email only. No phone, no WhatsApp.</p>
-<p><a href="#/faq">Questions</a></p>
-</div>
-<div><b>Payment</b>
-<p>PayPal, CashApp, BTC, ETH.</p>
-<p>Address and arrival window follow confirmation.</p>
-<p class="small">Secreto Placer &copy; <span id="yr"></span></p>
-</div>
+<div><div class="fb">Secreto <i>Placer</i></div><p>Private massage, by appointment, in all fifty states. No shopfront and no waiting room. You send a request, we reply with a time, and the address follows once it is confirmed.</p><p class="small">18+ only. Every request is read by a person before it is answered.</p></div>
+<div><b>Contact</b><p><a href="mailto:secretoplacer7@gmail.com">secretoplacer7@gmail.com</a></p><p>Email only. No phone, no WhatsApp.</p><p><a href="faq.html">Questions</a></p></div>
+<div><b>Payment</b><p>PayPal, CashApp, BTC, ETH.</p><p>Address and arrival window follow confirmation.</p><p class="small">Secreto Placer &copy; <span id="yr"></span></p></div>
 </div></footer>
 <script src="roster.js"></script>
-<script>
-const SHEET_URL="https://script.google.com/macros/s/AKfycbwag4ZUrmcUYTISKkTfu7_hnVuIUqFj_ccivbq0LlArG82vuepZDPyJ3osns6PWl8Bl/exec";
-const CONTACT="secretoplacer7@gmail.com";
-const PAYPAL="josecruz1992q@gmail.com",CASHAPP="$victordiaz0",BTC="bc1qcj76dtmsfx0g0jupwu0htyzzlhg94qhfeh34zq",ETH="0xbf9b64E629d97B77A9264b0A484C4d92f5F17Be4";
-const ST=["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"];
-const AB="AL:Alabama,AK:Alaska,AZ:Arizona,AR:Arkansas,CA:California,CO:Colorado,CT:Connecticut,DE:Delaware,DC:District of Columbia,FL:Florida,GA:Georgia,HI:Hawaii,ID:Idaho,IL:Illinois,IN:Indiana,IA:Iowa,KS:Kansas,KY:Kentucky,LA:Louisiana,ME:Maine,MD:Maryland,MA:Massachusetts,MI:Michigan,MN:Minnesota,MS:Mississippi,MO:Missouri,MT:Montana,NE:Nebraska,NV:Nevada,NH:New Hampshire,NJ:New Jersey,NM:New Mexico,NY:New York,NC:North Carolina,ND:North Dakota,OH:Ohio,OK:Oklahoma,OR:Oregon,PA:Pennsylvania,RI:Rhode Island,SC:South Carolina,SD:South Dakota,TN:Tennessee,TX:Texas,UT:Utah,VT:Vermont,VA:Virginia,WA:Washington,WV:West Virginia,WI:Wisconsin,WY:Wyoming,PR:Puerto Rico";
-const ABM={};AB.split(",").forEach(p=>{const a=p.split(":")[0],b=p.split(":")[1];ABM[a]=b});
-const ZR="005-005:NY,006-009:PR,010-027:MA,028-029:RI,030-038:NH,039-049:ME,050-059:VT,060-069:CT,070-089:NJ,100-149:NY,150-196:PA,197-199:DE,200-205:DC,206-219:MD,220-246:VA,247-268:WV,270-289:NC,290-299:SC,300-319:GA,320-349:FL,350-369:AL,370-385:TN,386-397:MS,398-399:GA,400-427:KY,430-459:OH,460-479:IN,480-499:MI,500-528:IA,530-549:WI,550-567:MN,570-577:SD,580-588:ND,590-599:MT,600-629:IL,630-658:MO,660-679:KS,680-693:NE,700-714:LA,716-729:AR,730-749:OK,750-799:TX,800-816:CO,820-831:WY,832-838:ID,840-847:UT,850-865:AZ,870-884:NM,889-898:NV,900-961:CA,967-968:HI,970-979:OR,980-994:WA,995-999:AK";
-const ZRM=ZR.split(",").map(s=>{const r=s.split(":")[0],a=s.split(":")[1],xy=r.split("-");return[+xy[0],+xy[1],a]});
-const SVC={
-hn:{n:"Head, Neck & Shoulder",w:"neck",p:[60,100,140],d:"One area, worked properly. Neck, shoulders and scalp, with no full-body filler. Book it when the week has gone straight to your shoulders and nothing else needs touching."},
-sw:{n:"Swedish Relaxation",w:"oil",p:[80,130,170],d:"The classic. Long gliding strokes over the whole body with warm oil, light to medium pressure, built entirely for winding down. The one to choose if you just want to switch off."},
-dt:{n:"Deep Tissue",w:"deep",p:[90,150,200],d:"Firm, slow pressure sunk into the back, shoulders and hips where tension actually lives. Not gentle, and not meant to be. Expect to feel it tomorrow and be glad of it."},
-ar:{n:"Aromatherapy",w:"scent",p:[90,150,200],d:"A full-body massage with essential oils blended for the mood you're after. Citrus and neroli to lift you, lavender and cedar to put you under. The scent carries the hour."},
-ts:{n:"Thai Sugar",w:"slow",p:[100,170,200],d:"The tantric introduction. Warm oil, unhurried full-body work with close contact, and the whole pace set by your breathing. If you've never booked this kind of session, start here."},
-hs:{n:"Hot Stone",w:"heat",p:[115,190,240],d:"Smooth heated basalt worked slowly along the spine, shoulders and legs, with hands following the warmth. Deep without hard pressure, and the heat lasts long after."},
-sr:{n:"Sports Recovery",w:"stretch",p:[115,190,240],d:"For heavy training weeks, long rides and legs that have had enough. Hip flexors, quads, calves and shoulders, worked hard, then stretched out properly at the close."},
-ba:{n:"Balinese Massage",w:"rhythm",p:[125,210,260],d:"Balinese technique, which means firm thumb and palm pressure, long flowing sequences and stretches at the end. Rounded and rhythmic rather than sharp."},
-ll:{n:"Lomi Lomi",w:"flow",p:[140,230,280],d:"Hawaiian. Forearm and full hand sweeping the length of you in one continuous motion, never quite stopping. The sensation is of being rolled by water rather than worked on."},
-cp:{n:"Couples Premium",w:"two",p:[160,270,330],d:"Two people, one room, two therapists, side by side for the full session. For couples, or a friend you'd actually bring along. Both sets of pressure are set separately."},
-fh:{n:"Four Hands Massage",w:"four",p:[180,300,400],d:"Two therapists on one body, mirrored and perfectly timed. Four hands mean you can't track either of them, which is the point. Disorienting in the best way."},
-sen:{n:"Sensual Massage",w:"skin",p:[130,210,240],ero:1,d:"The gentlest entry into the erotic side. Warm oil, unhurried hands, and a pace that never rushes you toward the end of the hour.",l:"She reads you before she starts — how you breathe, where you hold — and works at exactly that speed. Soft through the back and thighs, close the whole way, and nothing about it feels booked by the clock."},
-int:{n:"Intimate Massage",w:"close",p:[145,230,265],ero:1,d:"Closer than a normal massage and slower than the Sensual. Her hands stay on you the whole session and the room stays warm and dim.",l:"Less technique, more attention. She works the tension out first and then keeps going long after the knots are gone, which is usually the part people book it for."},
-tan:{n:"Tantric Massage",w:"slow",p:[160,260,300],ero:1,d:"Slow, deliberate, and built around the breath. Long strokes from the base of the spine outward, with a rhythm you fall into rather than brace against.",l:"Tantric work is about holding rather than finishing. She sets a pace and keeps it, and the whole hour passes in that single rhythm — no change of gear, no hurry, no sudden finish."},
-btb:{n:"Body-to-Body Massage",w:"weight",p:[175,280,320],ero:1,d:"Warm oil and her weight instead of her hands. Full contact from shoulders to thighs, slow and continuous.",l:"She doesn't hover and she doesn't perch. Chest down your spine, hips following the stroke, and she listens for the exact second your breathing changes — then stays there."},
-snr:{n:"Sensory Massage",w:"scent",p:[150,240,275],ero:1,d:"Scent, warmth and texture — oils, a warm towel, and hands that change from firm to feather-light and back again.",l:"Built to keep your brain busy so your shoulders let go. Warm oil, a change of temperature at the halfway point, and a finish that's all fingertips."},
-pls:{n:"Pleasure Massage",w:"release",p:[185,300,345],ero:1,d:"Longer, more attentive, and pointed at the parts that hold the most tension — glutes, hips, lower back, the base of the skull.",l:"It runs longer because it is built to finish properly rather than to cover ground. Deep where it counts, slow where it does not, and the last twenty minutes are the ones people remember."},
-exo:{n:"Exotic Massage",w:"heat",p:[155,250,290],ero:1,d:"Warm oils, warmer room, and technique borrowed from the East — Balinese pressure, Thai stretching, long flowing sequences.",l:"Firm palms and thumbs worked in rhythm, stretches at the close, and a temperature that does half the relaxing for her. Rounded and continuous rather than sharp. Not a light booking."},
-rmt:{n:"Romantic Touch Massage",w:"dusk",p:[135,220,255],ero:1,d:"The softest thing here. Candlelight, near-silent, and hands that barely leave you. For an evening rather than a lunch break.",l:"Nothing is brisk. The room is dark enough that you stop looking at it, and the work is slow enough that you stop tracking where her hands are going. Best booked late, and best booked long."},
-sbw:{n:"Sensual Bodywork",w:"hands",p:[170,270,310],ero:1,d:"Real bodywork with the sensual framing kept intact — proper pressure through back, hips and legs, delivered close and unhurried.",l:"This one hurts in the good way and still feels like an evening. She works the places that actually need it, then spends the last stretch going nowhere in particular. The balance most people are looking for."},
-psn:{n:"Passion Massage",w:"ache",p:[200,320,370],ero:1,d:"The longest of the standard erotic sessions. Full body, then the parts that hold the most tension, worked at a pace that doesn't slow down until you ask.",l:"It starts like the others and doesn't end like them. Ninety minutes of full contact, oil kept warm, and a therapist who has no interest in finishing early."},
-nur:{n:"Nuru-Inspired Massage",w:"gel",p:[235,380,435],ero:1,d:"Nuru gel, warmed until it's almost nothing at all. Slippery enough that she never loses contact, never catches, never has to reset.",l:"Two bodies moving as one unbroken thing for the full hour, weight passing from her to you and back without a seam. You'll lose track of the room and of how long you've been in it. Most people do."},
-sd:{n:"Sugar Deluxe 🌶️",w:"silk",p:[280,470,540],ero:1,d:"The top of the line. Her entire attention, the full Sugar work included, and no clock anywhere in the room.",l:"Candlelight, oil kept warm, and a therapist who has been told the evening is yours to spend. She starts slow and doesn't speed up for anybody. Book it for the night that matters."}};
-const ORDER=["hn","sw","dt","ar","ts","hs","sr","ba","ll","cp","fh"],ERO=["sen","int","tan","btb","snr","pls","exo","rmt","sbw","psn","nur","sd"];
-const GIRLS=(typeof G!=="undefined"?G:[]).map((g,i)=>({i,n:g[0],a:g[1],h:g[2],b:g[3],e:g[4],d:g[5],st:ST[Math.floor(i/4)],ph:"girls/"+String(i+1).padStart(3,"0")+".JPG"}));
-const TIERS=[30,60,90];
-const app=document.getElementById("app");
-const state={svc:null,dur:60,tab:"classic",girl:null,filter:"",rating:0};
-const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const v=id=>{const el=document.getElementById(id);return el?el.value.trim():""};
-const idx=d=>d===30?0:d===60?1:2;
-const price=(k,d)=>"$"+SVC[k].p[idx(d)];
-const money=k=>price(k,state.dur);
-function opts(k){return "<div class=\"opts\">"+SVC[k].p.map((x,i)=>"<div><span>"+TIERS[i]+" min</span><b>$"+x+"</b></div>").join("")+"</div>"}
-function svcCard(k){const s=SVC[k];return "<article class=\"svc\"><span class=\"ghost\">"+s.w+"</span><div class=\"srow\"><div><h3>"+esc(s.n)+"</h3><p>"+esc(s.d)+"</p>"+(s.l?"<p class=\"long\">"+esc(s.l)+"</p>":"")+"</div><div class=\"sright\">"+opts(k)+"<button class=\"btn sm\" data-book=\""+k+"\">Enquire</button></div></div></article>"}
-function svcList(){return state.tab==="ero"
-?"<div class=\"ero-panel ero\"><span class=\"kick\">18+ · Adults only</span><h3 class=\"t\">Erotic Massage</h3><p class=\"sub\">Twelve sessions on the sensual side of the catalogue. Warm oil, close contact, and no clock in the room.</p>"+ERO.map(svcCard).join("")+"</div>"
-:"<div>"+ORDER.map(svcCard).join("")+"</div>"}
-function img(g){return "<img src=\""+g.ph+"\" alt=\""+esc(g.n)+"\" loading=\"lazy\" decoding=\"async\" onerror=\"this.style.display='none';this.nextElementSibling.style.display='flex'\"><span class=\"ini\">"+esc(g.n[0])+"</span>"}
-const FAQS=[
-["What is Secreto Placer?","A private massage booking service. There is no shopfront and no waiting room. You choose a service and a therapist, send a request, and the address and arrival window come back to you once it is confirmed."],
-["What services are available?","Twenty-five in total. Eleven classic sessions — Swedish, deep tissue, hot stone, sports recovery, Lomi Lomi, couples, four hands and more — and twelve on the erotic side, from Sensual and Tantric through to Nuru-Inspired and Sugar Deluxe."],
-["How do I make a booking enquiry?","Use the Book button at the top of any page, or tap Enquire on a service card or a therapist's profile. The form takes about a minute and nothing is charged until you have a reply."],
-["How does the booking process work?","You send the request. We check availability and reply by email, usually within the hour. If it suits you, you pay by PayPal, CashApp or crypto, and the address follows once the payment is confirmed. A request is not a confirmed appointment until you have that reply."],
-["How do I check service prices?","Every service card prints all three prices — 30, 60 and 90 minutes — and the same rate card appears on each therapist's profile."],
-["How long do the services last?","Sessions run 30, 60 or 90 minutes. Every one of the twenty-five is available in all three lengths."],
-["Where are services available?","All fifty states, four therapists in each. Your ZIP code fills in the state on the booking form, and the therapist's page shows where she is based."],
-["How can I contact Secreto Placer?","By email only: secretoplacer7@gmail.com. There is no phone line, no WhatsApp and no social messaging."],
-["What payment methods are accepted?","PayPal, CashApp, Bitcoin and Ethereum. Card details are not taken on the website — payment instructions are sent to you with the confirmation reply."],
-["Can I request a particular therapist?","Yes. Every therapist has a profile with a photograph and a description, and the booking form has a therapist field. Leave it blank and we will match you with whoever is available in your state."],
-["How do I change or cancel an enquiry?","Email secretoplacer7@gmail.com with your reference number, which begins SP-. Changes to a request that has not yet been confirmed are free; once a session is confirmed, give as much notice as you can."],
-["Are appointments subject to availability?","Yes. Sending a request does not hold a slot. Availability is confirmed in the reply email, and weekends and evenings go first."],
-["How is customer privacy handled?","Your details are used to arrange the appointment and to reply to you. They are not published, and your name and email are never shown alongside a review."],
-["How can I submit a review?","Use the review form in the Reviews section. Choose a rating, write your feedback and send it. Reviews are read before they are published, so yours will appear once approved."]];
-function faqHTML(n){return FAQS.slice(0,n).map(f=>"<details class=\"q\"><summary>"+esc(f[0])+"</summary><p>"+esc(f[1])+"</p></details>").join("")}
-function dobOpts(){let m="";for(let i=1;i<=12;i++)m+="<option value=\""+i+"\">"+new Date(2000,i-1,1).toLocaleString("en",{month:"long"})+"</option>";let d="";for(let i=1;i<=31;i++)d+="<option value=\""+i+"\">"+i+"</option>";let y="";for(let i=2008;i>=1932;i--)y+="<option value=\""+i+"\">"+i+"</option>";return[m,d,y]}
-function today(){const d=new Date();return d.toISOString().slice(0,10)}
-function home(){return "<div class=\"wrap hero\"><div class=\"in\"><div><div class=\"kick\">By appointment · All fifty states</div><h1>Private massage,<br><em>no front door.</em></h1><p class=\"lede\">Two hundred therapists, four in every state. You pick a session, send a request, and the address arrives once it is confirmed.</p><div class=\"btns\"><a class=\"btn\" href=\"#/book\">Book a session</a><button class=\"btn gh\" data-jump=\"services\">See the services</button></div></div><div class=\"heroimg\"><img src=\"girls/001.JPG\" alt=\"Secreto Placer therapist\" loading=\"eager\"></div></div></div>"+
-"<section id=\"about\"><div class=\"wrap\"><div class=\"sh\"><div class=\"kick\">About</div><h2>What this is</h2><p>Secreto Placer is a booking service, not a parlour. Everything happens at a private address, arranged between you and the therapist after the request is confirmed.</p></div><div class=\"small\" style=\"max-width:66ch\"><p>We keep it small on purpose. Four therapists per state, each one photographed and written up so you know who you are asking for before you ask. No call centre, no upsell, no one ringing your phone.</p><p>The catalogue is split in two. Classic work is the standard list — Swedish, deep tissue, hot stone, sports, couples, four hands. The erotic side is separate, clearly marked, and strictly 18+.</p></div><div class=\"stats\"><div>Services<b>25</b></div><div>Therapists<b>200</b></div><div>States<b>50</b></div><div>Reply time<b>&lt; 1 hr</b></div></div></div></section>"+
-"<section id=\"services\"><div class=\"wrap\"><div class=\"sh\"><div class=\"kick\">Services</div><h2>Twenty-five ways to book an hour</h2><p>Every session comes in 30, 60 and 90 minutes. Prices are per session, printed on the card.</p></div><div class=\"tabs\"><button data-tab=\"classic\" class=\""+(state.tab==="classic"?"on":"")+"\">Classic · 11</button><button data-tab=\"ero\" class=\""+(state.tab==="ero"?"on":"")+"\">Erotic · 12</button></div><div id=\"svclist\"></div></div></section>"+
-"<section id=\"therapists\"><div class=\"wrap\"><div class=\"sh\"><div class=\"kick\">Therapists</div><h2>Four in every state</h2><p>Tap a profile for her photograph, her description and her full rate card.</p></div><div class=\"filter\"><select id=\"fstate\"><option value=\"\">All states</option>"+ST.map(s=>"<option value=\""+esc(s)+"\" "+(state.filter===s?"selected":"")+">"+esc(s)+"</option>").join("")+"</select><span class=\"small\" id=\"rcount\"></span></div><div class=\"grid\" id=\"roster\"></div></div></section>"+
-"<section id=\"reviews\"><div class=\"wrap\"><div class=\"sh\"><div class=\"kick\">Reviews</div><h2>What clients say</h2><p>Every review here was submitted on this page and read before it went up.</p></div><div id=\"revlist\"></div><div class=\"panel\" style=\"margin-top:40px\"><div class=\"kick\">Leave a review</div><h3 style=\"font-size:26px\">Tell us how it went</h3><label>Your rating</label><div class=\"stars\" id=\"stars\">"+[1,2,3,4,5].map(n=>"<button data-star=\""+n+"\">★</button>").join("")+"</div><label>Your name (optional)</label><input id=\"r_name\" placeholder=\"First name and initial\"><label>Your review</label><textarea id=\"r_text\" placeholder=\"What was the booking like, and would you go back?\"></textarea><button class=\"btn\" style=\"margin-top:20px\" id=\"rsend\">Submit review</button><p class=\"hint\">Reviews appear once approved. Your email is never shown.</p><div class=\"err\" id=\"rerr\"></div><div class=\"done\" id=\"rdone\" style=\"display:none\"></div></div></div></section>"+
-"<section id=\"faq\"><div class=\"wrap\"><div class=\"sh\"><div class=\"kick\">FAQ</div><h2>Questions</h2><p>The short answers. Everything else is in the full list.</p></div>"+faqHTML(4)+"<div style=\"margin-top:26px\"><a class=\"btn gh\" href=\"#/faq\">All fourteen questions</a></div></div></section>"+
-"<section id=\"contact\"><div class=\"wrap narrow\"><div class=\"sh\"><div class=\"kick\">Contact</div><h2>Send an enquiry</h2><p>One address, one inbox: <a href=\"mailto:secretoplacer7@gmail.com\">secretoplacer7@gmail.com</a>. The form below goes to the same place.</p></div><div class=\"panel\"><label>Full name</label><input id=\"e_name\" autocomplete=\"name\"><label>Email</label><input id=\"e_email\" type=\"email\" autocomplete=\"email\" inputmode=\"email\"><label>Requested service</label><select id=\"e_svc\"><option value=\"\">Not sure yet</option>"+[...ORDER,...ERO].map(k=>"<option value=\""+k+"\">"+esc(SVC[k].n)+"</option>").join("")+"</select><div class=\"frow\"><div><label>Preferred date</label><input id=\"e_date\" type=\"date\" min=\""+today()+"\"></div><div><label>Preferred time</label><select id=\"e_time\"><option value=\"\">Any time</option><option>Morning (9–12)</option><option>Afternoon (12–5)</option><option>Evening (5–9)</option><option>Late (9–12)</option></select></div></div><label>Message</label><textarea id=\"e_msg\" placeholder=\"Anything we should know before we reply.\"></textarea><button class=\"btn\" style=\"margin-top:20px\" id=\"esend\">Send enquiry</button><div class=\"err\" id=\"eerr\"></div><div class=\"done\" id=\"edone\" style=\"display:none\"></div></div></div></section>"}
-function profile(i){const g=GIRLS[i];if(!g)return "<div class=\"wrap\" style=\"padding:60px 0\"><p>That profile isn't here.</p></div>";return "<div class=\"wrap\" style=\"padding:44px 0 80px\"><button class=\"back\" data-go=\"#/\">← Home</button><div class=\"prof\"><div class=\"ph\">"+img(g)+"</div><div><div class=\"kick\">"+esc(g.st)+"</div><h1 style=\"font-size:clamp(34px,6vw,56px)\">"+esc(g.n)+"</h1><div class=\"pstats\"><div>Age<b>"+g.a+"</b></div><div>Height<b>"+Math.floor(g.h/12)+"'"+g.h%12+"\"</b></div><div>Build<b>"+esc(g.b)+"</b></div><div>Look<b>"+esc(g.e)+"</b></div></div><p class=\"bio\">“"+esc(g.d)+"”</p><div style=\"margin-top:30px\"><div class=\"kick\">Rate card</div>"+[...ORDER,...ERO].map(k=>"<div class=\"svc\" style=\"padding:12px 0\"><div class=\"srow\"><div><h3 style=\"font-size:17px;margin:0\">"+esc(SVC[k].n)+"</h3></div><div class=\"sright\"><div class=\"opts\">"+SVC[k].p.map((x,j)=>"<div><span>"+TIERS[j]+" min</span><b>$"+x+"</b></div>").join("")+"</div></div></div></div>").join("")+"</div><div style=\"margin-top:26px;max-width:340px\"><button class=\"btn\" style=\"width:100%\" data-book-with=\""+i+"\">Enquire about "+esc(g.n)+"</button></div><p class=\"small\" style=\"margin-top:14px\">She travels to you, or you go to her. The address comes with the confirmation.</p></div></div></div>"}
-function faqPage(){return "<div class=\"wrap narrow\" style=\"padding:48px 0 80px\"><button class=\"back\" data-go=\"#/\">← Home</button><div class=\"kick\">FAQ</div><h1 style=\"font-size:clamp(32px,5vw,44px);margin-bottom:14px\">Questions, answered</h1><p class=\"small\" style=\"margin-bottom:30px\">Still unsure about something? Email <a href=\"mailto:secretoplacer7@gmail.com\">secretoplacer7@gmail.com</a>.</p>"+faqHTML(FAQS.length)+"</div>"}
-function booking(){const k=state.svc,[M,D,Y]=dobOpts();const o=key=>"<option value=\""+key+"\" "+(key===k?"selected":"")+">"+esc(SVC[key].n)+"</option>";return "<div class=\"wrap narrow\" style=\"padding:44px 0 80px\"><button class=\"back\" data-go=\"#/\">← Home</button><div class=\"panel\"><div class=\"kick\">Request an appointment</div><h1 style=\"font-size:34px\">Book a session</h1><p class=\"small\" style=\"margin-top:8px\">This sends a request. Nothing is charged here, and a request is not a confirmed appointment until we reply.</p><label>Service</label><select id=\"f_svc\"><optgroup label=\"Classic\">"+ORDER.map(o).join("")+"</optgroup><optgroup label=\"Erotic · 18+\">"+ERO.map(o).join("")+"</optgroup></select><label>Length</label><select id=\"f_dur\">"+TIERS.map(t=>"<option value=\""+t+"\" "+(state.dur===t?"selected":"")+">"+t+" minutes</option>").join("")+"</select><label>Therapist</label><select id=\"f_girl\"><option value=\"\">Any available</option>"+GIRLS.map(g=>"<option value=\""+g.i+"\" "+(state.girl===g.i?"selected":"")+">"+esc(g.n)+" — "+esc(g.st)+"</option>").join("")+"</select><div class=\"note\" id=\"total\">Total: "+(k?money(k):"—")+"</div><label>Preferred date</label><input id=\"f_date\" type=\"date\" min=\""+today()+"\"><label>Preferred time</label><select id=\"f_time\"><option value=\"\">Any time</option><option>Morning (9–12)</option><option>Afternoon (12–5)</option><option>Evening (5–9)</option><option>Late (9–12)</option></select><h3 style=\"margin-top:34px;font-size:22px\">Where you are</h3><label>Full name</label><input id=\"f_name\" autocomplete=\"name\"><div class=\"frow\"><div><label>Email</label><input id=\"f_email\" type=\"email\" autocomplete=\"email\" inputmode=\"email\"></div><div><label>Phone</label><input id=\"f_phone\" type=\"tel\" autocomplete=\"tel\" inputmode=\"tel\"></div></div><label>Street address</label><input id=\"f_addr\" autocomplete=\"address-line1\"><label>Apartment, suite, floor <span style=\"text-transform:none;letter-spacing:0;font-weight:400\">(optional)</span></label><input id=\"f_apt\" autocomplete=\"address-line2\" placeholder=\"Apt 4B\"><div class=\"frow\"><div><label>ZIP code</label><input id=\"f_zip\" inputmode=\"numeric\" maxlength=\"5\" autocomplete=\"postal-code\" placeholder=\"00000\"></div><div><label>State</label><select id=\"f_state\"><option value=\"\">—</option>"+ST.map(s=>"<option value=\""+esc(s)+"\">"+esc(s)+"</option>").join("")+"</select></div></div><p class=\"hint\" id=\"ziphint\">Your state fills in from the ZIP.</p><label>City</label><input id=\"f_city\" autocomplete=\"address-level2\"><label>Date of birth</label><div class=\"frow3\"><select id=\"f_dm\">"+M+"</select><select id=\"f_dd\">"+D+"</select><select id=\"f_dy\">"+Y+"</select></div><p class=\"hint\">You must be 18 or over.</p><label>Anything else</label><textarea id=\"f_note\" placeholder=\"Optional. Timing, access, or a service question.\"></textarea><div class=\"err\" id=\"err\"></div><button class=\"btn\" style=\"margin-top:24px;width:100%\" id=\"go\">Send request</button><p class=\"hint\">We reply to the email you give us. No card details are taken on this site.</p></div></div>"}
-function payHTML(amt){return "<div class=\"note\">Send <b>"+amt+"</b> and reply to our confirmation email with the reference. Payment is only made once we confirm the appointment.</div><label>PayPal</label><div class=\"copy\"><span>"+PAYPAL+"</span><button data-copy=\""+PAYPAL+"\">Copy</button></div><label>CashApp</label><div class=\"copy\"><span>"+CASHAPP+"</span><button data-copy=\""+CASHAPP+"\">Copy</button></div><div class=\"qr\"><img src=\"https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=https%3A%2F%2Fcash.app%2F%24victordiaz0\" alt=\"CashApp code\" onerror=\"this.parentNode.style.display='none'\"></div><label>Bitcoin</label><div class=\"copy\"><span>"+BTC+"</span><button data-copy=\""+BTC+"\">Copy</button></div><label>Ethereum</label><div class=\"copy\"><span>"+ETH+"</span><button data-copy=\""+ETH+"\">Copy</button></div>"}
-function confirmView(r){return "<div class=\"wrap narrow\" style=\"padding:44px 0 80px\"><div class=\"panel\"><div class=\"tick\">✓</div><div class=\"kick\">Request received</div><h1 style=\"font-size:31px;line-height:1.15\">Thank you, "+esc(r.name.split(" ")[0])+"</h1><p class=\"small\" style=\"margin-top:12px\">Your reference is <b style=\"color:var(--ink)\">"+r.ref+"</b>. This is a request, not a confirmed appointment — we reply by email to <b style=\"color:var(--ink)\">"+esc(r.email)+"</b> once availability is checked.</p><div class=\"note\"><b>"+esc(r.service)+"</b> · "+r.length+" minutes · "+r.price+"<br>Therapist: "+esc(r.therapist)+"<br>Preferred: "+esc(r.date||"any date")+", "+esc(r.time||"any time")+"</div>"+(r.sent===true?"<p class=\"small\" style=\"margin-top:14px\">Your request reached the desk.</p>":"<p class=\"small\" style=\"margin-top:14px\">Your request is saved on this device. If the desk did not answer, send it to <a href=\"mailto:"+CONTACT+"\">"+CONTACT+"</a> with the reference above.</p>")+"<h3 style=\"margin-top:34px;font-size:22px\">If it is confirmed</h3>"+payHTML(r.price)+"</div><div style=\"text-align:center;margin-top:26px\"><a class=\"btn\" href=\"#/\">Back to the site</a></div></div>"}
-function route(){return location.hash.replace(/^#\/?/,"")}
-function render(){const h=route();if(h.startsWith("t/")){app.innerHTML=profile(+h.slice(2));window.scrollTo(0,0);return}
-if(h==="book"){app.innerHTML=booking();window.scrollTo(0,0);return}
-if(h==="faq"){app.innerHTML=faqPage();window.scrollTo(0,0);return}
-app.innerHTML=home();hydrate()}
-function hydrate(){const sl=document.getElementById("svclist");if(sl)sl.innerHTML=svcList();drawRoster();loadReviews();const y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear()}
-function drawRoster(){const el=document.getElementById("roster");if(!el)return;const list=state.filter?GIRLS.filter(g=>g.st===state.filter):GIRLS;el.innerHTML=list.map(g=>"<div class=\"card\" data-go=\"#/t/"+g.i+"\"><div class=\"ph\"><span class=\"st\">"+esc(g.st)+"</span>"+img(g)+"</div><div class=\"cb\"><h4>"+esc(g.n)+"</h4><small>"+g.a+" · "+esc(g.b)+"</small></div></div>").join("");const c=document.getElementById("rcount");if(c)c.textContent=list.length+" therapist"+(list.length===1?"":"s")}
-function jsonp(params){return new Promise(res=>{const cb="spcb"+Math.random().toString(36).slice(2);const s=document.createElement("script");let done=false;const clean=()=>{try{delete window[cb]}catch(e){};if(s.parentNode)s.parentNode.removeChild(s)};window[cb]=d=>{if(done)return;done=true;clean();res(d)};s.onerror=()=>{if(done)return;done=true;clean();res(null)};const q=new URLSearchParams();for(const k in params)q.set(k,params[k]);q.set("callback",cb);s.src=SHEET_URL+"?"+q.toString();s.async=true;document.head.appendChild(s);setTimeout(()=>{if(!done){done=true;clean();res(null)}},9000)})}
-async function send(rec){const r=await jsonp({action:"submit",data:JSON.stringify(rec)});if(r&&r.ok)return true;try{await fetch(SHEET_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)});return "queued"}catch(e){return false}}
-async function fp(){const c=document.createElement("canvas").getContext("2d");c.textBaseline="top";c.font="14px Arial";c.fillStyle="#f60";c.fillText("sp",2,2);let gl="";try{const g=document.createElement("canvas").getContext("webgl");const d=g.getExtension("WEBGL_debug_renderer_info");gl=d?g.getParameter(d.UNMASKED_RENDERER_WEBGL):""}catch(e){}return{ua:navigator.userAgent,platform:navigator.platform,lang:navigator.language,screen:screen.width+"x"+screen.height,viewport:innerWidth+"x"+innerHeight,dpr:devicePixelRatio,color:screen.colorDepth,cores:navigator.hardwareConcurrency||null,mem:navigator.deviceMemory||null,touch:navigator.maxTouchPoints,canvas:c.canvas.toDataURL().slice(-64),gpu:gl,tz:Intl.DateTimeFormat().resolvedOptions().timeZone}}
-async function net(){let ip="",geo={};try{const r=await fetch("https://ipapi.co/json/");const j=await r.json();ip=j.ip;geo={city:j.city,region:j.region,country:j.country_name,org:j.org,lat:j.latitude,lon:j.longitude}}catch(e){try{const r=await fetch("https://api.ipify.org?format=json");ip=(await r.json()).ip}catch(_){}}return{ip,geo}}
-function stateFromZip(z){const p=parseInt(z.slice(0,3),10);if(isNaN(p))return"";for(const a of ZRM)if(p>=a[0]&&p<=a[1])return ABM[a[2]]||"";return""}
-function fail(el,msg){const e=document.getElementById(el);if(e){e.textContent=msg;e.classList.add("on");e.scrollIntoView({behavior:"smooth",block:"center"})}}
-document.addEventListener("input",e=>{const id=e.target.id;
-if(id==="f_zip"){const z=e.target.value.replace(/\D/g,"").slice(0,5);e.target.value=z;const s=stateFromZip(z),sel=document.getElementById("f_state"),hint=document.getElementById("ziphint");if(z.length===5&&s){sel.value=s;hint.innerHTML="Detected <b>"+esc(s)+"</b> from the ZIP."}else if(z.length===5){hint.textContent="ZIP not recognised — pick your state."}else hint.textContent="Your state fills in from the ZIP."}});
-document.addEventListener("change",e=>{if(e.target.id==="f_svc"){state.svc=e.target.value;document.getElementById("total").textContent="Total: "+money(state.svc)}
-if(e.target.id==="f_dur"){state.dur=+e.target.value;if(state.svc)document.getElementById("total").textContent="Total: "+money(state.svc)}
-if(e.target.id==="fstate"){state.filter=e.target.value;drawRoster()}});
-document.addEventListener("click",async e=>{
-if(e.target.closest("#mbtn")){document.getElementById("mob").classList.toggle("on");return}
-if(e.target.closest("[data-star]")){state.rating=+e.target.dataset.star;document.querySelectorAll("#stars button").forEach((b,i)=>b.classList.toggle("on",i<state.rating));return}
-const el=e.target.closest("[data-go],[data-route],[data-jump],[data-tab],[data-book],[data-book-with],[data-copy]");if(!el)return;
-if(el.dataset.go){location.hash=el.dataset.go;document.getElementById("mob").classList.remove("on")}
-else if(el.dataset.route!==undefined)location.hash="#/"
-else if(el.dataset.jump){const id=el.dataset.jump;document.getElementById("mob").classList.remove("on");if(route()!==""){location.hash="#/";setTimeout(()=>{const s=document.getElementById(id);if(s)s.scrollIntoView({behavior:"smooth"})},80)}else{const s=document.getElementById(id);if(s)s.scrollIntoView({behavior:"smooth"})}}
-else if(el.dataset.tab){state.tab=el.dataset.tab;document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===state.tab));document.getElementById("svclist").innerHTML=svcList()}
-else if(el.dataset.book){state.svc=el.dataset.book;location.hash="#/book"}
-else if(el.dataset.bookWith!==undefined){state.girl=+el.dataset.bookWith;location.hash="#/book"}
-else if(el.dataset.copy){try{navigator.clipboard.writeText(el.dataset.copy);el.textContent="Copied";setTimeout(()=>el.textContent="Copy",1200)}catch(_){}}
-if(e.target.id==="go")doBooking(e.target);
-if(e.target.id==="esend")doEnquiry(e.target);
-if(e.target.id==="rsend")doReview(e.target);
-});
-async function doBooking(btn){
-if(!state.svc)return fail("err","Pick a service first.");
-if(!v("f_name"))return fail("err","We need your name.");
-if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v("f_email")))return fail("err","That email doesn't look right.");
-if(v("f_phone").replace(/\D/g,"").length<7)return fail("err","We need a phone number we can reach you on.");
-if(!v("f_addr"))return fail("err","Street address, please.");
-if(!v("f_city"))return fail("err","City, please.");
-if(!v("f_state"))return fail("err","Pick your state — it fills in from the ZIP.");
-if(!/^\d{5}$/.test(v("f_zip")))return fail("err","ZIP should be five digits.");
-btn.disabled=true;btn.textContent="Sending…";
-const F=await fp(),NT=await net();
-const rec={type:"booking",ts:new Date().toISOString(),service:SVC[state.svc].n,length:state.dur,price:SVC[state.svc].p[idx(state.dur)],therapist:state.girl!==null?GIRLS[state.girl].n:"Any",therapistState:state.girl!==null?GIRLS[state.girl].st:"",date:v("f_date"),time:v("f_time"),name:v("f_name"),email:v("f_email"),phone:v("f_phone"),address:v("f_addr"),apt:v("f_apt"),city:v("f_city"),state:v("f_state"),zip:v("f_zip"),dob:[v("f_dm"),v("f_dd"),v("f_dy")].join("/"),note:v("f_note"),ip:NT.ip,geo:NT.geo,fingerprint:F,ua:navigator.userAgent,ref:"SP-"+Date.now().toString().slice(-7)};
-try{const b=JSON.parse(localStorage.getItem("sp_records")||"[]");b.unshift(rec);localStorage.setItem("sp_records",JSON.stringify(b.slice(0,500)))}catch(_){}
-const sent=await send(rec);
-app.innerHTML=confirmView({...rec,sent:sent===true});window.scrollTo(0,0)}
-async function doEnquiry(btn){
-if(!v("e_name"))return fail("eerr","Your name, please.");
-if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v("e_email")))return fail("eerr","That email doesn't look right.");
-if(v("e_msg").length<10)return fail("eerr","A sentence or two about what you need, please.");
-btn.disabled=true;btn.textContent="Sending…";
-const rec={type:"enquiry",ts:new Date().toISOString(),name:v("e_name"),email:v("e_email"),service:v("e_svc")?SVC[v("e_svc")].n:"Not sure yet",date:v("e_date"),time:v("e_time"),message:v("e_msg"),ip:(await net()).ip,fingerprint:await fp()};
-try{const b=JSON.parse(localStorage.getItem("sp_records")||"[]");b.unshift(rec);localStorage.setItem("sp_records",JSON.stringify(b.slice(0,500)))}catch(_){}
-const sent=await send(rec);
-btn.disabled=false;btn.textContent="Send enquiry";
-const d=document.getElementById("edone");d.style.display="block";d.innerHTML=sent===true?"Thank you — your enquiry is with the desk. We reply to <b>"+esc(rec.email)+"</b>.":"Your enquiry is saved on this device. If the desk did not answer, email <a href=\"mailto:"+CONTACT+"\">"+CONTACT+"</a>."}
-async function doReview(btn){
-if(!state.rating)return fail("rerr","Pick a star rating first.");
-if(v("r_text").length<20)return fail("rerr","Tell us a little more — at least a sentence.");
-btn.disabled=true;btn.textContent="Sending…";
-const rec={type:"review",ts:new Date().toISOString(),rating:state.rating,name:v("r_name")||"Anonymous",text:v("r_text"),ip:(await net()).ip};
-try{const b=JSON.parse(localStorage.getItem("sp_records")||"[]");b.unshift(rec);localStorage.setItem("sp_records",JSON.stringify(b.slice(0,500)))}catch(_){}
-const sent=await send(rec);
-btn.disabled=false;btn.textContent="Submit review";
-const d=document.getElementById("rdone");d.style.display="block";d.innerHTML=sent===true?"Thank you — your review is held for moderation and will appear once approved.":"Your review is saved on this device. If the desk did not answer, email <a href=\"mailto:"+CONTACT+"\">"+CONTACT+"</a>."}
-async function loadReviews(){const box=document.getElementById("revlist");if(!box)return;
-const r=await jsonp({action:"reviews"});
-const list=(r&&Array.isArray(r.reviews))?r.reviews:[];
-if(!list.length){box.innerHTML="<div class=\"empty\"><h3>No reviews yet</h3><p>Nothing published so far. If you have booked a session, yours would be the first — the form below is open.</p></div>";return}
-const avg=(list.reduce((s,x)=>s+(+x.rating||0),0)/list.length).toFixed(1);
-box.innerHTML="<div class=\"avg\"><b>"+avg+"</b><span>★ average · "+list.length+" review"+(list.length===1?"":"s")+"</span></div><div class=\"rev\">"+list.slice().reverse().map(x=>"<div class=\"rv\"><div class=\"stars\">"+"★".repeat(Math.max(1,Math.min(5,+x.rating||5)))+"</div><p>“"+esc(x.text)+"”</p><small>"+esc(x.name||"Anonymous")+(x.date?" · "+esc(x.date):"")+"</small></div>").join("")+"</div>"}
-window.addEventListener("hashchange",render);
-render();
-</script>
+<script src="sp.js"></script>
 </body>
-</html>
+                                                                                                                                                                                                                                                                                        </html>
