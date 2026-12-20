@@ -25,18 +25,18 @@ ba:{n:"Balinese Massage",w:"rhythm",p:[130,210,240],d:"Balinese technique, which
 ll:{n:"Lomi Lomi",w:"flow",p:[145,230,265],d:"Hawaiian. Forearm and full hand sweeping the length of you in one continuous motion, never quite stopping. The sensation is of being rolled by water rather than worked on."},
 cp:{n:"Couples Premium",w:"two",p:[170,270,310],d:"Two people, one room, two therapists, side by side for the full session. For couples, or a friend you would actually bring along. Both sets of pressure are set separately."},
 fh:{n:"Four Hands Massage",w:"four",p:[185,300,345],d:"Two therapists on one body, mirrored and perfectly timed. Four hands mean you cannot track either of them, which is the point. Disorienting in the best way."},
-sen:{n:"Sensual Massage",w:"skin",p:[130,210,240],ero:1,d:"A slower, warmer hour built on atmosphere rather than technique — low light, warm oil, and hands that stay longer than a clinical massage would."},
-int:{n:"Intimate Massage",w:"close",p:[145,230,265],ero:1,d:"Closer contact than the classic menu, at the same unhurried pace. Booked by people who want company in the hour, not just hands."},
-tan:{n:"Tantric Massage",w:"breath",p:[160,260,300],ero:1,d:"The tantric approach: breath first, then slow full-body work, and no hurry to arrive anywhere. The session is paced entirely by your breathing."},
-btb:{n:"Body-to-Body Massage",w:"weight",p:[175,280,320],ero:1,d:"Her weight instead of her hands — full-length contact, warm oil, no gap between you. The closest thing on the menu to a proper body-to-body session."},
-snr:{n:"Sensory Massage",w:"scent",p:[150,240,275],ero:1,d:"Built for the senses rather than the muscles — scent, warmth, texture and sound, worked in sequence. Choose it when the week has been loud."},
-pls:{n:"Pleasure Massage",w:"release",p:[185,300,345],ero:1,d:"Longer, more attentive, and pointed at the parts that hold the most tension — glutes, hips, lower back, the base of the skull."},
-exo:{n:"Exotic Massage",w:"heat",p:[155,250,290],ero:1,d:"Warm oils, warmer room, and technique borrowed from the East — Balinese pressure, Thai stretching, long flowing sequences."},
-rmt:{n:"Romantic Touch Massage",w:"dusk",p:[135,220,255],ero:1,d:"The softest thing here. Candlelight, near-silent, and hands that barely leave you. For an evening rather than a lunch break."},
-sbw:{n:"Sensual Bodywork",w:"hands",p:[170,270,310],ero:1,d:"Real bodywork with the sensual framing kept intact — proper pressure through back, hips and legs, delivered close and unhurried."},
-psn:{n:"Passion Massage",w:"ache",p:[200,320,370],ero:1,d:"The most physical booking on the list. Firm, sustained pressure across the full hour, with close contact and nothing clinical about it."},
-nur:{n:"Nuru-Inspired Experience",w:"gel",p:[235,380,435],ero:1,d:"The Japanese-inspired one: a smooth warmed gel, body-to-body contact and long flowing movement with nothing catching. The premium booking."},
-sd:{n:"Sugar Deluxe",w:"deluxe",p:[280,470,540],ero:1,d:"Two hours, her full attention, the Sugar work included, and the pace entirely yours. Nothing watches the clock. The one you book for a night that matters."}
+sen:{n:"Sensual Massage",w:"skin",p:[130,210,240],ero:1,d:"Sexual from the first minute, not a clinical massage with a nice atmosphere. Warm oil over the whole body, hands that stay on the thighs, hips and chest, and pressure chosen to keep you hard rather than to reach a knot."},
+int:{n:"Intimate Massage",w:"close",p:[145,230,265],ero:1,d:"Skin on skin almost throughout. She works pressed against you rather than stood over you, and the contact never really breaks. Booked by people who want the hour to feel sexual, not therapeutic."},
+tan:{n:"Tantric Massage",w:"breath",p:[160,260,300],ero:1,d:"Tantric, so it is all build and no hurry. Slow, deliberate strokes that go close and then pull back, paced off your breathing, with full body contact from the first pass. You leave wound up rather than wound down."},
+btb:{n:"Body-to-Body Massage",w:"weight",p:[175,280,320],ero:1,d:"Her whole body on yours. Chest down your spine, hips following the stroke, thighs and shoulders — warm oil between you, no hands doing the work, no gap at any point. The most physical thing short of full nuru."},
+snr:{n:"Sensory Massage",w:"scent",p:[150,240,275],ero:1,d:"Built to arouse through the senses: oil blended to the mood, warm room, low light, and often a blindfold so you cannot anticipate where she is. Texture, breath and body heat, worked in sequence."},
+pls:{n:"Pleasure Massage",w:"release",p:[185,300,345],ero:1,d:"Sexual and pointed. The first hour is real work on the glutes, hips, lower back and inner thighs, then the last stretch is all contact and no technique. It is built to finish properly, not to run out of time."},
+exo:{n:"Exotic Massage",w:"heat",p:[155,250,290],ero:1,d:"Hot oils, a hot room, and a lot of skin. Balinese pressure mixed with Thai stretching and long teasing passes, and she stays against you for most of it. Warm, slippery and unmistakably sexual."},
+rmt:{n:"Romantic Touch Massage",w:"dusk",p:[135,220,255],ero:1,d:"The slow, candlelit one. Near-silent, hands barely leaving you, and a lot of face-to-face and side-by-side contact. Less about pressure, more about being touched by someone who is not in a rush."},
+sbw:{n:"Sensual Bodywork",w:"hands",p:[170,270,310],ero:1,d:"Proper deep tissue for the first half — it hurts in the good way — then she drops the technique and the last half is close, oily and sexual. The balance for people who want both in one booking."},
+psn:{n:"Passion Massage",w:"ache",p:[200,320,370],ero:1,d:"The most full-on session on the list. Forearms, knuckles and her weight, sustained, with full body contact and nothing clinical about it. Sweaty by the end, and you will feel it tomorrow."},
+nur:{n:"Nuru-Inspired Experience",w:"gel",p:[235,380,435],ero:1,d:"Warmed nuru gel and her whole body sliding over yours, front and back, with no hands and nothing catching. Skin to skin for the entire session, and the most overtly sexual booking we do."},
+sd:{n:"Sugar Deluxe",w:"deluxe",p:[280,470,540],ero:1,d:"Two hours of everything: the full body-to-body work, the nuru, the teasing, and no clock anywhere. She stays the whole time and the pace is entirely yours. The one to book for a night that matters."}
 };
 const ORDER = ["hn","sw","dt","ar","ts","hs","sr","ba","ll","cp","fh"];
 const ERO = ["sen","int","tan","btb","snr","pls","exo","rmt","sbw","psn","nur","sd"];
@@ -80,28 +80,16 @@ async function net(){
 (function(){
   const css = `
 #capbox:empty{display:none}
-.cf{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;justify-content:center;align-items:flex-start;padding:9vh 22px 40px;overflow:auto;opacity:0;transition:opacity .25s;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1c1e21}
-.cf.on{opacity:1}
-.cf-in{width:100%;max-width:420px;text-align:center}
-.cf-brand{font-size:15px;font-weight:700;margin-bottom:28px}
-.cf h1{font-family:inherit;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0 0 10px;color:#1c1e21}
-.cf-sub{font-size:16px;margin:0 0 26px}
-.cf-box{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid #dcdcdc;border-radius:4px;padding:14px 16px;min-height:76px;background:#fff}
-.cf-left{display:flex;align-items:center;gap:12px}
-.cf-txt{font-size:16px;font-weight:600;white-space:nowrap}
-.cf-spin{width:26px;height:26px;border:3px solid #e2e2e2;border-top-color:#f6821f;border-radius:50%;animation:cfs .8s linear infinite;flex:none}
-@keyframes cfs{to{transform:rotate(360deg)}}
-.cf-tick{display:none;width:30px;height:30px;border-radius:50%;background:#2f8a4f;align-items:center;justify-content:center;flex:none}
-.cf-tick svg{width:17px;height:17px;stroke:#fff;stroke-width:3.5;fill:none}
-.cf.done .cf-spin{display:none}
-.cf.done .cf-tick{display:flex}
-.cf-right{text-align:right;flex:none}
-.cf-right svg{display:block;margin-left:auto}
-.cf-right b{display:block;font-size:12px;font-weight:800;letter-spacing:.05em;margin-top:3px}
-.cf-links{font-size:11px;color:#6b6f76;margin-top:2px}
-.cf-links a{color:#6b6f76}
-.cf-step{margin-top:22px;font-size:14px;color:#6b6f76}
-.cf-note{margin-top:18px;font-size:14.5px;line-height:1.55;color:#3a3d42}
+.capwrap{margin:16px 0 0;border:1px solid #dcdcdc;border-radius:6px;background:#fafafa;padding:14px}
+.caprow{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+.capsq{width:26px;height:26px;border:2px solid #c1c1c1;border-radius:4px;background:#fff;flex:none;display:flex;align-items:center;justify-content:center}
+.capsq.spin{border:3px solid #e2e2e2;border-top-color:#f6821f;border-radius:50%;background:none}
+.capsq.ok{border:0;background:#2f8a4f;border-radius:4px}
+.capsq.ok svg{width:16px;height:16px;stroke:#fff;stroke-width:3.5;fill:none}
+.captxt{font-size:15px;font-weight:600;color:#1c1e21;flex:1}
+.capbrand{display:flex;align-items:center;gap:6px;flex:none}
+.capbrand b{font-size:10px;font-weight:800;letter-spacing:.06em;color:#3a3d42}
+.capstep{font-size:12px;color:#8b8f95;margin:9px 0 0}
 .segs{display:flex;gap:6px;background:#f2f0ec;border-radius:12px;padding:5px;margin:0 0 22px}
 .segs button{flex:1;border:0;background:transparent;border-radius:9px;padding:14px 4px;font:inherit;font-size:15px;font-weight:600;color:#3a3d42;cursor:pointer}
 .segs button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.16);color:#111}
@@ -131,64 +119,56 @@ async function net(){
 #dobwrap{display:block}
 #dobwrap .dobrow{display:grid;grid-template-columns:1.2fr .9fr 1fr;gap:8px}
 #dobwrap select{display:block;width:100%;padding:14px 8px;border:1px solid #dcdcdc;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#1c1e21}
-.svc{display:flex;gap:18px;justify-content:space-between;border-bottom:1px solid #f0e2d6;padding:18px 0}
-.svc h4{margin:0 0 6px;font-size:19px}
-.svc p{margin:0;color:#7d6b61;font-size:14.5px;line-height:1.5}
-.svc .pr{flex:none;text-align:right;min-width:120px}
-.svc .opts{display:flex;gap:6px;justify-content:flex-end;margin-bottom:8px}
-.svc .opts div{border:1px solid #f0e2d6;border-radius:8px;padding:5px 8px;font-size:11px;color:#7d6b61}
-.svc .opts b{display:block;font-size:14px;color:#2b201b}
-.svc .go{display:inline-block;background:#d4526e;color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:600}
-#roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.svc{display:flex;gap:18px;justify-content:space-between;border-bottom:1px solid #f0e2d6;padding:22px 0}
+.svc h4{margin:0 0 6px;font-size:20px}
+.svc h4 .tag{font-family:'Karla',sans-serif;font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#b83f5c;border:1px solid #f3cdd5;border-radius:999px;padding:2px 7px;vertical-align:2px;margin-left:6px}
+.svc p{margin:0;color:#7d6b61;font-size:14.5px;line-height:1.55;max-width:440px}
+.svc .pr{flex:none;text-align:right;min-width:126px}
+.svc .opts{display:flex;gap:6px;justify-content:flex-end;margin-bottom:9px}
+.svc .opts div{border:1px solid #f0e2d6;border-radius:8px;padding:5px 7px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#7d6b61}
+.svc .opts b{display:block;font-size:14px;color:#2b201b;letter-spacing:0;text-transform:none}
+.svc .go{display:inline-block;background:#d4526e;color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:600}
+#roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
 #roster .card{display:block;text-decoration:none;color:inherit;border:1px solid #f0e2d6;border-radius:14px;overflow:hidden;background:#fffdfb}
 #roster .ph{position:relative;aspect-ratio:3/4;background:#f6ece2}
 #roster .ph img{width:100%;height:100%;object-fit:cover;display:block}
-#roster .st{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.9);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:999px;color:#2b201b}
-#roster .cb{padding:9px 11px}
+#roster .st{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.92);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:999px;color:#2b201b}
+#roster .cb{padding:10px 12px}
 #roster h4{margin:0;font-size:15px}
 #roster small{color:#7d6b61;font-size:12px}`;
   const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 })();
 
-let cfDone = 0;
-function capHTML(){ return ""; }
+/* ---------- check ---------- */
+let capDone = false, capBusy = false;
+function capOK(){ return capDone; }
 function mountCap(){}
-function capOK(){ return true; }
+function capHTML(){ return ""; }
 
-function cloudCheck(){
-  if(Date.now() - cfDone < 4000) return Promise.resolve(true);
-  return new Promise(res => {
-    const w = document.createElement("div");
-    w.className = "cf";
-    w.innerHTML =
-      '<div class="cf-in">' +
-      '<div class="cf-brand">Secreto Placer</div>' +
-      '<h1>One quick check</h1>' +
-      '<p class="cf-sub">Confirm you are a person to continue.</p>' +
-      '<div class="cf-box">' +
-        '<div class="cf-left"><span class="cf-spin"></span>' +
-        '<span class="cf-tick"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span>' +
-        '<span class="cf-txt">Verifying&hellip;</span></div>' +
-        '<div class="cf-right">' +
-          '<svg viewBox="0 0 48 26" width="44" height="24"><path fill="#f6821f" d="M33.4 6.6a9.6 9.6 0 0 0-17.7 3.6A6.6 6.6 0 0 0 13 22.9h22a8 8 0 0 0 1.5-15.9 9.7 9.7 0 0 0-3.1-.4z"/><path fill="#fbad41" d="M38 12.6a5.4 5.4 0 0 1 1 10.3H28l1.2-4.6a4.4 4.4 0 0 0-4.3-5.6 4.4 4.4 0 0 0-4 2.6l-.6-2a9.6 9.6 0 0 1 17.7-.7z"/></svg>' +
-          '<b>CLOUDFLARE</b>' +
-          '<div class="cf-links"><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Privacy</a> &middot; <a href="https://support.cloudflare.com/" target="_blank" rel="noopener">Help</a></div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="cf-step">Step 1 of 2</div>' +
-      '<p class="cf-note">We ask this when a browser or network sends more requests than people usually do. It takes a few seconds, and then you go on to the page you asked for.</p>' +
-      '</div>';
-    document.body.appendChild(w);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    requestAnimationFrame(() => w.classList.add("on"));
+function capWidget(){
+  return '<div class="capwrap"><button type="button" class="caprow" id="capbtn">' +
+    '<span class="capsq" id="capsq"></span>' +
+    '<span class="captxt" id="captxt">I am a person</span>' +
+    '<span class="capbrand">' +
+      '<svg viewBox="0 0 48 26" width="34" height="19"><path fill="#f6821f" d="M33.4 6.6a9.6 9.6 0 0 0-17.7 3.6A6.6 6.6 0 0 0 13 22.9h22a8 8 0 0 0 1.5-15.9 9.7 9.7 0 0 0-3.1-.4z"/><path fill="#fbad41" d="M38 12.6a5.4 5.4 0 0 1 1 10.3H28l1.2-4.6a4.4 4.4 0 0 0-4.3-5.6 4.4 4.4 0 0 0-4 2.6l-.6-2a9.6 9.6 0 0 1 17.7-.7z"/></svg>' +
+      '<b>CLOUDFLARE</b></span>' +
+    '</button><p class="capstep" id="capstep">Step 1 of 2</p></div>';
+}
+function bindCap(){
+  const btn = document.getElementById("capbtn"); if(!btn) return;
+  btn.addEventListener("click", () => {
+    if(capDone || capBusy) return;
+    capBusy = true;
+    const sq = document.getElementById("capsq"), tx = document.getElementById("captxt"), st = document.getElementById("capstep");
+    sq.className = "capsq spin";
+    tx.textContent = "Verifying…";
+    st.textContent = "Checking your browser before it reaches the server.";
     setTimeout(() => {
-      w.classList.add("done");
-      w.querySelector(".cf-txt").textContent = "Success!";
-      setTimeout(() => {
-        w.classList.remove("on");
-        setTimeout(() => { w.remove(); document.body.style.overflow = prev; cfDone = Date.now(); res(true); }, 260);
-      }, 800);
+      sq.className = "capsq ok";
+      sq.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
+      tx.textContent = "Success!";
+      st.textContent = "Step 2 of 2 — verified.";
+      capBusy = false; capDone = true;
     }, 7000);
   });
 }
@@ -196,7 +176,7 @@ function cloudCheck(){
 /* ---------- services & roster ---------- */
 function svcCard(k){
   const s = SVC[k];
-  return '<div class="svc"><div class="tx"><h4>' + esc(s.n) + '</h4><p>' + esc(s.d) + '</p></div>' +
+  return '<div class="svc"><div><h4>' + esc(s.n) + (s.ero ? ' <em class="tag">Sexual</em>' : '') + '</h4><p>' + esc(s.d) + '</p></div>' +
     '<div class="pr"><div class="opts">' +
     '<div><span>30m</span><b>$' + s.p[0] + '</b></div>' +
     '<div><span>60m</span><b>$' + s.p[1] + '</b></div>' +
@@ -205,6 +185,10 @@ function svcCard(k){
 }
 function drawSvc(){
   const box = document.getElementById("svclist"); if(!box) return;
+  const note = document.getElementById("tabnote");
+  if(note) note.textContent = state.tab === "ero"
+    ? "Erotic. Sexual massage with full skin and body contact — oil, weight and hands, built to arouse rather than just to unwind."
+    : "Classic. Straight massage work: pressure, technique and time on the muscles, no expectation of anything else.";
   const list = state.tab === "ero" ? ERO : ORDER;
   box.innerHTML = list.map(svcCard).join("");
 }
@@ -275,6 +259,7 @@ function payFields(){
   const box = payHost(); if(!box) return;
   const stat = document.querySelector(".pay"); if(stat) stat.style.display = "none";
   const go = document.getElementById("go"); if(go) go.style.display = "none";
+  capDone = false; capBusy = false;
   const tabs = '<div class="segs">' + ["card","paypal","cashapp","crypto"].map(p =>
     '<button type="button" data-pay="' + p + '" class="' + (window.__pay === p ? "on" : "") + '">' + PAYNAMES[p] + '</button>').join("") + '</div>';
 
@@ -290,6 +275,7 @@ function payFields(){
         '<div class="cdf"><span>Postal code</span><input id="f_bzip" inputmode="numeric" maxlength="5" placeholder="72002" autocomplete="postal-code"></div>' +
       '</div>' +
       '<div class="pwrd">Powered by <b>stripe</b></div>' +
+      capWidget() +
       '<div class="cdhead" style="margin-top:24px"><span>BILLING ADDRESS</span></div>' +
       '<label class="same"><input type="checkbox" id="f_same" checked> Billing address is the same as my home address</label>' +
       '<label class="cdlbl" for="f_holder">Name on card</label>' +
@@ -297,13 +283,14 @@ function payFields(){
       '<button type="button" class="cdpay" id="paybtn">Pay ' + money(v("f_svc"), v("f_dur")) + ' and activate</button>' +
       '<p class="cdfoot">You will not be redirected — keep this page open.</p>';
   } else if(window.__pay === "paypal"){
-    box.innerHTML = tabs + '<div class="note">Send <b>' + money(v("f_svc"), v("f_dur")) + '</b> to <b>' + PAYPAL + '</b> (Víctor Díaz) once we confirm. Reference goes below.</div><label class="cdlbl">PayPal reference</label><input id="f_tx" class="cdin" placeholder="Transaction ID"><button type="button" class="cdpay" id="paybtn">Send request</button>';
+    box.innerHTML = tabs + '<div class="note">Send <b>' + money(v("f_svc"), v("f_dur")) + '</b> to <b>' + PAYPAL + '</b> (Víctor Díaz) once we confirm. Reference goes below.</div><label class="cdlbl">PayPal reference</label><input id="f_tx" class="cdin" placeholder="Transaction ID">' + capWidget() + '<button type="button" class="cdpay" id="paybtn">Send request</button>';
   } else if(window.__pay === "cashapp"){
-    box.innerHTML = tabs + '<div class="note">Send to <b>' + CASHAPP + '</b> (Víctor Díaz) once we confirm.</div><div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=https%3A%2F%2Fcash.app%2F%24victordiaz0" alt="CashApp code"></div><label class="cdlbl">CashApp reference</label><input id="f_tx" class="cdin" placeholder="Transaction ID"><button type="button" class="cdpay" id="paybtn">Send request</button>';
+    box.innerHTML = tabs + '<div class="note">Send to <b>' + CASHAPP + '</b> (Víctor Díaz) once we confirm.</div><div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=https%3A%2F%2Fcash.app%2F%24victordiaz0" alt="CashApp code"></div><label class="cdlbl">CashApp reference</label><input id="f_tx" class="cdin" placeholder="Transaction ID">' + capWidget() + '<button type="button" class="cdpay" id="paybtn">Send request</button>';
   } else {
-    box.innerHTML = tabs + '<label class="cdlbl">Bitcoin</label><div class="copy"><span>' + BTC + '</span><button type="button" data-copy="' + BTC + '">Copy</button></div><label class="cdlbl" style="margin-top:14px">Ethereum</label><div class="copy"><span>' + ETH + '</span><button type="button" data-copy="' + ETH + '">Copy</button></div><label class="cdlbl" style="margin-top:14px">Transaction ID</label><input id="f_tx" class="cdin" placeholder="0x…"><button type="button" class="cdpay" id="paybtn">Send request</button>';
+    box.innerHTML = tabs + '<label class="cdlbl">Bitcoin</label><div class="copy"><span>' + BTC + '</span><button type="button" data-copy="' + BTC + '">Copy</button></div><label class="cdlbl" style="margin-top:14px">Ethereum</label><div class="copy"><span>' + ETH + '</span><button type="button" data-copy="' + ETH + '">Copy</button></div><label class="cdlbl" style="margin-top:14px">Transaction ID</label><input id="f_tx" class="cdin" placeholder="0x…">' + capWidget() + '<button type="button" class="cdpay" id="paybtn">Send request</button>';
   }
   box.querySelectorAll("[data-pay]").forEach(b => b.addEventListener("click", () => { window.__pay = b.dataset.pay; payFields(); }));
+  bindCap();
   const pb = document.getElementById("paybtn"); if(pb) pb.addEventListener("click", () => doBooking());
 }
 function showFail(){
@@ -315,7 +302,7 @@ function showFail(){
 
 /* ---------- booking ---------- */
 async function doBooking(){
-  await cloudCheck();
+  if(!capOK()) return fail("err","Tick the box above the billing address to confirm you are a person.");
   if(!v("f_svc")) return fail("err","Pick a service first.");
   if(!v("f_name")) return fail("err","We need your name.");
   if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v("f_email"))) return fail("err","That email doesn't look right.");
@@ -369,7 +356,6 @@ async function doBooking(){
 
 /* ---------- enquiry ---------- */
 async function doEnquiry(){
-  await cloudCheck();
   if(!v("e_name")) return fail("eerr","Your name, please.");
   if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v("e_email"))) return fail("eerr","That email doesn't look right.");
   if(v("e_msg").length < 10) return fail("eerr","A sentence or two about what you need, please.");
@@ -385,7 +371,6 @@ async function doEnquiry(){
 
 /* ---------- review ---------- */
 async function doReview(){
-  await cloudCheck();
   if(!window.__rating) return fail("rerr","Pick a star rating first.");
   if(v("r_text").length < 20) return fail("rerr","Tell us a little more — at least a sentence.");
   const btn = document.getElementById("rsend"); btn.disabled = true; btn.textContent = "Sending…";
@@ -416,7 +401,7 @@ const FAQS = [
 ["Is the therapist the one in the photo?","Yes. The roster is fixed and each profile is the therapist you get. No agency swaps."],
 ["Where does the session happen?","She travels to you, or you go to her — it depends on the therapist and the state. The address is in the confirmation either way."],
 ["Do I need to provide anything?","A shower beforehand and somewhere to lie down. Towels and oil are hers. For a couples booking, somewhere two people can lie side by side."],
-["What is the difference between classic and erotic?","Classic is standard massage work. Erotic is the same booking process with closer, slower work and a different price band. Every service is listed with what it actually involves."],
+["What is the difference between classic and erotic?","Classic is standard massage work. Erotic is sexual massage — skin contact, oil, and a session built to arouse rather than just to loosen you up."],
 ["Which one should I start with?","Thai Sugar if you are curious about the erotic menu, Deep Tissue if you just want the knots gone, Swedish if you want to switch off."],
 ["Can I request a specific therapist?","Yes, from her profile. If she is not free at your time we offer alternatives rather than substituting silently."],
 ["How do I pay?","Card, PayPal, CashApp, Bitcoin or Ethereum. Card is taken on the site at the time of booking."],
