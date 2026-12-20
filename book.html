@@ -117,12 +117,12 @@ footer{padding:36px 0 50px;text-align:center;font-size:11px;color:#7d6b61;letter
   <div class="two">
     <div class="fld">
       <label for="f_date">Preferred date</label>
-      <select id="f_date"></select>
+      <select id="f_date"><option value="">Any date</option></select>
     </div>
     <div class="fld">
       <label for="f_time">Preferred time</label>
       <select id="f_time">
-        <option value="Morning">Morning</option>
+        <option value="Morning" selected>Morning</option>
         <option value="Afternoon">Afternoon</option>
         <option value="Evening">Evening</option>
         <option value="Night">Night</option>
@@ -149,6 +149,23 @@ footer{padding:36px 0 50px;text-align:center;font-size:11px;color:#7d6b61;letter
 <script src="roster.js"></script>
 <script src="sp.js"></script>
 <script>
+/* dates first, so nothing later can stop them */
+(function(){
+  try{
+    var sel = document.getElementById("f_date");
+    var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var DAY = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    for(var i = 0; i < 45; i++){
+      var d = new Date(); d.setDate(d.getDate() + i);
+      var val = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+      var label = i === 0 ? "Today" : i === 1 ? "Tomorrow" : DAY[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()];
+      var o = document.createElement("option");
+      o.value = val; o.textContent = label;
+      sel.appendChild(o);
+    }
+  }catch(e){}
+})();
+
 (function(){
   var CITIES = {
     "Alabama":["Birmingham","Montgomery","Huntsville","Mobile","Tuscaloosa"],
@@ -219,50 +236,38 @@ footer{padding:36px 0 50px;text-align:center;font-size:11px;color:#7d6b61;letter
   var otherWrap = document.getElementById("cityotherwrap");
   var otherIn = document.getElementById("f_city_other");
 
-  function fillCities(){
+  st.addEventListener("change", function(){
     var list = CITIES[st.value] || [];
     city.innerHTML = "";
-    if(!list.length){
-      city.innerHTML = '<option value="">Choose your state first</option>';
-      otherWrap.style.display = "none";
-      return;
-    }
+    otherWrap.style.display = "none";
+    otherIn.value = "";
+    if(!list.length){ city.innerHTML = '<option value="">Choose your state first</option>'; return; }
     city.innerHTML = '<option value="">Choose your city</option>' +
       list.map(function(c){ return '<option value="' + c + '">' + c + '</option>'; }).join("") +
       '<option value="__other">Other (type it)</option>';
-    otherWrap.style.display = "none";
-    otherIn.value = "";
-  }
-  st.addEventListener("change", fillCities);
-  city.addEventListener("change", function(){
-    var isOther = city.value === "__other";
-    otherWrap.style.display = isOther ? "block" : "none";
-    if(isOther){ otherIn.focus(); }
   });
+
+  city.addEventListener("change", function(){
+    if(city.value === "__other"){ otherWrap.style.display = "block"; otherIn.focus(); }
+    else { otherWrap.style.display = "none"; }
+  });
+
   otherIn.addEventListener("blur", function(){
     var val = otherIn.value.trim();
     if(!val) return;
-    var existing = Array.prototype.find.call(city.options, function(o){ return o.value.toLowerCase() === val.toLowerCase(); });
-    if(!existing){ existing = document.createElement("option"); existing.value = val; existing.textContent = val; city.insertBefore(existing, city.options[city.options.length - 1]); }
-    city.value = existing.value;
+    var match = null;
+    for(var i = 0; i < city.options.length; i++){ if(city.options[i].value.toLowerCase() === val.toLowerCase()){ match = city.options[i]; break; } }
+    if(!match){
+      match = document.createElement("option"); match.value = val; match.textContent = val;
+      city.insertBefore(match, city.options[city.options.length - 1]);
+    }
+    city.value = match.value;
     otherWrap.style.display = "none";
   });
 
-  var dateSel = document.getElementById("f_date");
-  dateSel.innerHTML = '<option value="">Any date</option>';
-  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  var DAY = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  for(var i = 0; i < 45; i++){
-    var d = new Date(); d.setDate(d.getDate() + i);
-    var val = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    var label = i === 0 ? "Today" : i === 1 ? "Tomorrow" : DAY[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()];
-    var o = document.createElement("option"); o.value = val; o.textContent = label; dateSel.appendChild(o);
-  }
-
-  var zip = document.getElementById("f_zip");
-  zip.addEventListener("blur", function(){
-    var s = stateFromZip(zip.value);
-    if(s && !st.value){ st.value = s; fillCities(); }
+  document.getElementById("f_zip").addEventListener("blur", function(){
+    var s = stateFromZip(this.value);
+    if(s && !st.value){ st.value = s; st.dispatchEvent(new Event("change")); }
   });
 })();
 </script>
