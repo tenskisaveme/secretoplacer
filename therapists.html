@@ -2,57 +2,61 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Therapists — Secreto Placer</title>
-<meta name="description" content="Two hundred therapists, four in every state. Browse by state and tap a profile for her photograph, description and full rate card.">
-<link rel="canonical" href="https://secretoplacer.store/therapists.html">
-<meta name="theme-color" content="#f7f2ea">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1917'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='34' text-anchor='middle' fill='%23b08d57'%3ES%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Two hundred therapists, four in every state. Tap one for her page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Karla:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sp.css">
+<style>
+body{margin:0;background:#fdf8f3;color:#2b201b;font:17px/1.6 'Karla',system-ui,sans-serif}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;letter-spacing:-.01em}
+a{color:#b83f5c}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid #f0e2d6;background:rgba(253,248,243,.95);position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:'Fraunces',serif;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;color:#2b201b;font-size:16px}
+.brand i{color:#d4526e;font-style:italic}
+.back{font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#7d6b61}
+h1{font-size:36px;line-height:1.08;margin:34px 0 10px}
+.lead{color:#7d6b61;font-size:16px;margin:0 0 22px}
+.bar{display:flex;align-items:center;gap:14px;justify-content:space-between;margin:0 0 22px;flex-wrap:wrap}
+.bar select{padding:11px 14px;border:1px solid #e3d3c6;border-radius:10px;background:#fffdfb;font:inherit;font-size:15px;color:#2b201b}
+.count{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#7d6b61}
+#roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;padding-bottom:20px}
+#roster .card{display:block;text-decoration:none;color:inherit;border:1px solid #f0e2d6;border-radius:14px;overflow:hidden;background:#fffdfb;transition:.15s}
+#roster .card:hover{border-color:#d4526e}
+#roster .ph{position:relative;aspect-ratio:3/4;background:#f6ece2}
+#roster .ph img{width:100%;height:100%;object-fit:cover;display:block}
+#roster .st{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.92);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:999px;color:#2b201b}
+#roster .cb{padding:10px 12px}
+#roster h4{margin:0;font-size:15px}
+#roster small{color:#7d6b61;font-size:12px}
+footer{padding:40px 0 50px;text-align:center;font-size:11px;color:#7d6b61;letter-spacing:.1em;text-transform:uppercase}
+</style>
 </head>
-<body data-page="therapists">
-<header>
-<div class="wrap hd">
-<a class="brand" href="index.html">Secreto <i>Placer</i></a>
-<nav class="nav">
-<a href="services.html">Services</a>
-<a href="therapists.html" class="on">Therapists</a>
-<a href="reviews.html">Reviews</a>
-<a href="faq.html">FAQ</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a class="bk" href="book.html">Book</a>
-</nav>
-<button class="mbtn" id="mbtn">Menu</button>
-</div>
-<div class="mob" id="mob"><div class="wrap">
-<a href="services.html">Services</a>
-<a href="therapists.html">Therapists</a>
-<a href="reviews.html">Reviews</a>
-<a href="faq.html">FAQ</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a href="book.html">Book a session</a>
-</div></div>
-</header>
-<main>
-<section><div class="wrap"><div class="sh"><div class="kick">Therapists</div><h2>Four in every state</h2><p>Tap a profile for her photograph, her description and her full rate card.</p></div>
-<div class="filter"><select id="fstate"><option value="">All states</option></select><span class="small" id="rcount"></span></div>
-<div class="grid" id="roster"></div>
-</div></section>
+<body>
+<header><div class="wrap hd">
+  <a class="brand" href="index.html">Secreto<i>Placer</i></a>
+  <a class="back" href="index.html">&larr; Home</a>
+</div></header>
+
+<main class="wrap">
+  <h1>The roster</h1>
+  <p class="lead">Four in every state. Tap a face for her page, her measurements and what she does.</p>
+
+  <div class="bar">
+    <select id="fstate"><option value="">All states</option></select>
+    <span class="count" id="rcount"></span>
+  </div>
+
+  <div id="roster"></div>
 </main>
-<footer><div class="wrap fgrid">
-<div><div class="fb">Secreto <i>Placer</i></div><p>Private massage, by appointment, in all fifty states. No shopfront and no waiting room. You send a request, we reply with a time, and the address follows once it is confirmed.</p><p class="small">18+ only. Every request is read by a person before it is answered.</p></div>
-<div><b>Contact</b><p><a href="mailto:secretoplacer7@gmail.com">secretoplacer7@gmail.com</a></p><p>Email only. No phone, no WhatsApp.</p><p><a href="faq.html">Questions</a></p></div>
-<div><b>Payment</b><p>PayPal, CashApp, BTC, ETH.</p><p>Address and arrival window follow confirmation.</p><p class="small">Secreto Placer &copy; <span id="yr"></span></p></div>
-</div></footer>
+
+<footer>By appointment only · All fifty states · 18+</footer>
+
 <script src="roster.js"></script>
 <script src="sp.js"></script>
-<script>
-document.getElementById("fstate").innerHTML='<option value="">All states</option>'+ST.map(s=>'<option>'+esc(s)+'</option>').join('');
-</script>
 </body>
 </html>
