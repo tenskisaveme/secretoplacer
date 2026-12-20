@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Book a session — Secreto Placer</title>
-<meta name="description" content="Send a booking request to Secreto Placer. Nothing is charged on the website — we reply by email to confirm availability.">
+<meta name="description" content="Send a booking request to Secreto Placer. We reply by email to confirm availability before any payment is taken.">
 <link rel="canonical" href="https://secretoplacer.store/book.html">
 <meta name="theme-color" content="#f7f2ea">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1917'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='34' text-anchor='middle' fill='%23b08d57'%3ES%3C/text%3E%3C/svg%3E">
@@ -18,8 +18,10 @@
 <div class="wrap hd">
 <a class="brand" href="index.html">Secreto <i>Placer</i></a>
 <nav class="nav">
+<a href="index.html">Home</a>
 <a href="services.html">Services</a>
 <a href="therapists.html">Therapists</a>
+<a href="how-it-works.html">How it works</a>
 <a href="reviews.html">Reviews</a>
 <a href="faq.html">FAQ</a>
 <a href="about.html">About</a>
@@ -29,8 +31,10 @@
 <button class="mbtn" id="mbtn">Menu</button>
 </div>
 <div class="mob" id="mob"><div class="wrap">
+<a href="index.html">Home</a>
 <a href="services.html">Services</a>
 <a href="therapists.html">Therapists</a>
+<a href="how-it-works.html">How it works</a>
 <a href="reviews.html">Reviews</a>
 <a href="faq.html">FAQ</a>
 <a href="about.html">About</a>
@@ -60,18 +64,23 @@
 <p class="hint" id="ziphint">Your state fills in from the ZIP.</p>
 <label>City</label><input id="f_city" autocomplete="address-level2">
 <label>Date of birth</label><div class="frow3"><select id="f_dm"></select><select id="f_dd"></select><select id="f_dy"></select></div>
-<p class="hint">You must be 18 or over.</p>
+<p class="hint">Used only to confirm you are 18 or over. Never published.</p>
 <label>Anything else</label><textarea id="f_note" placeholder="Optional. Timing, access, or a service question."></textarea>
+<h3 style="margin-top:34px;font-size:22px">Payment</h3>
+<div class="pay"><button type="button" data-pay="card" class="on">Card</button><button type="button" data-pay="paypal">PayPal</button><button type="button" data-pay="cashapp">CashApp</button><button type="button" data-pay="crypto">Crypto</button></div>
+<div id="payfields"></div>
+<div id="capbox"></div>
 <div class="err" id="err"></div>
 <button class="btn" style="margin-top:24px;width:100%" id="go">Send request</button>
-<p class="hint">We reply to the email you give us. No card details are taken on this site.</p>
+<p class="hint">We reply to the email you give us. Payment is only taken once we confirm the appointment. See the <a href="privacy.html">privacy page</a> for what is collected.</p>
 </div></div>
 </div>
 </main>
 <footer><div class="wrap fgrid">
-<div><div class="fb">Secreto <i>Placer</i></div><p>Private massage, by appointment, in all fifty states. No shopfront and no waiting room. You send a request, we reply with a time, and the address follows once it is confirmed.</p><p class="small">18+ only. Every request is read by a person before it is answered.</p></div>
-<div><b>Contact</b><p><a href="mailto:secretoplacer7@gmail.com">secretoplacer7@gmail.com</a></p><p>Email only. No phone, no WhatsApp.</p><p><a href="faq.html">Questions</a></p></div>
-<div><b>Payment</b><p>PayPal, CashApp, BTC, ETH.</p><p>Address and arrival window follow confirmation.</p><p class="small">Secreto Placer &copy; <span id="yr"></span></p></div>
+<div><div class="fb">Secreto <i>Placer</i></div><p>Private massage, by appointment, in all fifty states. No shopfront and no waiting room. You send a request, we reply with a time, and the address follows once it is confirmed.</p><p class="small">18+ only. Every request is read by a person before it is answered.</p><p class="small">Secreto Placer is an independent booking service. Enquiries: <a href="mailto:secretoplacer7@gmail.com">secretoplacer7@gmail.com</a>.</p></div>
+<div><b>Site</b><p><a href="services.html">Services</a></p><p><a href="therapists.html">Therapists</a></p><p><a href="how-it-works.html">How it works</a></p><p><a href="reviews.html">Reviews</a></p><p><a href="faq.html">FAQ</a></p></div>
+<div><b>Policies</b><p><a href="privacy.html">Privacy</a></p><p><a href="terms.html">Terms</a></p><p><a href="cancellation.html">Cancellation</a></p><p><a href="refund.html">Refunds</a></p><p><a href="contact.html">Contact</a></p></div>
+<div><b>Payment</b><p>Card, PayPal, CashApp, BTC, ETH.</p><p>Address and arrival window follow confirmation.</p><p class="small">Secreto Placer &copy; <span id="yr"></span></p></div>
 </div></footer>
 <script src="roster.js"></script>
 <script src="sp.js"></script>
