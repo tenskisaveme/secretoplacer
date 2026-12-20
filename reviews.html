@@ -2,67 +2,85 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reviews — Secreto Placer</title>
-<meta name="description" content="Read published reviews or leave your own. Reviews are moderated before publication.">
-<link rel="canonical" href="https://secretoplacer.store/reviews.html">
-<meta name="theme-color" content="#f7f2ea">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1917'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='34' text-anchor='middle' fill='%23b08d57'%3ES%3C/text%3E%3C/svg%3E">
+<meta name="description" content="What clients say, read before publication.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Karla:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sp.css">
+<style>
+body{margin:0;background:#fdf8f3;color:#2b201b;font:17px/1.6 'Karla',system-ui,sans-serif}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0}
+a{color:#b83f5c}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid #f0e2d6;background:rgba(253,248,243,.95);position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:'Fraunces',serif;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;color:#2b201b;font-size:16px}
+.brand i{color:#d4526e;font-style:italic}
+.back{font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#7d6b61}
+h1{font-size:34px;line-height:1.1;margin:34px 0 8px}
+.sub{color:#7d6b61;font-size:15px;margin:0 0 26px}
+.avg{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.avg b{font-family:'Fraunces',serif;font-size:38px;line-height:1}
+.avg span{font-size:13px;color:#7d6b61}
+.rev{display:flex;flex-direction:column;gap:2px}
+.rv{border-bottom:1px solid #f0e2d6;padding:20px 0}
+.rv .stars{color:#e0a838;letter-spacing:3px;font-size:15px}
+.rv p{margin:8px 0 8px;font-size:16.5px;line-height:1.6}
+.rv small{color:#7d6b61;font-size:13px}
+.empty{padding:26px 0;color:#7d6b61}
+.empty h3{margin:0 0 6px}
+h2{font-size:26px;margin:44px 0 6px}
+label{display:block;font-size:13px;font-weight:600;margin:16px 0 6px;color:#3a2d26}
+input,textarea{width:100%;box-sizing:border-box;padding:14px;border:1px solid #e3d3c6;border-radius:10px;font:inherit;font-size:16px;background:#fffdfb;color:#2b201b;outline:0}
+input:focus,textarea:focus{border-color:#d4526e}
+textarea{min-height:120px;resize:vertical}
+.pick{display:flex;gap:6px;margin-top:4px}
+.pick button{border:0;background:none;font-size:30px;line-height:1;color:#d9c9bb;cursor:pointer;padding:0 2px}
+.pick button.on{color:#e0a838}
+.send{width:100%;margin-top:22px;border:0;border-radius:999px;background:#d4526e;color:#fff;font:inherit;font-size:16px;font-weight:600;padding:16px;cursor:pointer}
+.err{color:#b83f1f;font-size:14px;margin-top:14px;min-height:18px}
+.done{display:none;margin-top:18px;padding:16px;border:1px solid #cfe6d8;border-radius:12px;background:#f2faf5;font-size:14.5px;color:#1f6b43}
+footer{padding:36px 0 50px;text-align:center;font-size:11px;color:#7d6b61;letter-spacing:.1em;text-transform:uppercase}
+</style>
 </head>
-<body data-page="reviews">
-<header>
-<div class="wrap hd">
-<a class="brand" href="index.html">Secreto <i>Placer</i></a>
-<nav class="nav">
-<a href="index.html">Home</a>
-<a href="services.html">Services</a>
-<a href="therapists.html">Therapists</a>
-<a href="how-it-works.html">How it works</a>
-<a href="reviews.html" class="on">Reviews</a>
-<a href="faq.html">FAQ</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a class="bk" href="book.html">Book</a>
-</nav>
-<button class="mbtn" id="mbtn">Menu</button>
-</div>
-<div class="mob" id="mob"><div class="wrap">
-<a href="index.html">Home</a>
-<a href="services.html">Services</a>
-<a href="therapists.html">Therapists</a>
-<a href="how-it-works.html">How it works</a>
-<a href="reviews.html">Reviews</a>
-<a href="faq.html">FAQ</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a href="book.html">Book a session</a>
-</div></div>
-</header>
-<main>
-<section><div class="wrap narrow"><div class="sh"><div class="kick">Reviews</div><h2>What clients say</h2><p>Every review here was submitted on this page and read before it went up.</p></div>
-<div id="revlist"></div>
-<div class="panel" style="margin-top:40px"><div class="kick">Leave a review</div><h3 style="font-size:26px">Tell us how it went</h3>
-<label>Your rating</label><div class="stars" id="stars"><button type="button" data-star="1">★</button><button type="button" data-star="2">★</button><button type="button" data-star="3">★</button><button type="button" data-star="4">★</button><button type="button" data-star="5">★</button></div>
-<label>Your name (optional)</label><input id="r_name" placeholder="First name and initial">
-<label>Your review</label><textarea id="r_text" placeholder="What was the booking like, and would you go back?"></textarea>
-<div id="capbox"></div>
-<div class="err" id="rerr"></div>
-<button class="btn" style="margin-top:20px" id="rsend">Submit review</button>
-<p class="hint">Reviews appear once approved. Your email is never shown.</p>
-<div class="done" id="rdone" style="display:none"></div>
-</div></div></section>
+<body>
+<header><div class="wrap hd">
+  <a class="brand" href="index.html">Secreto<i>Placer</i></a>
+  <a class="back" href="index.html">&larr; Home</a>
+</div></header>
+
+<main class="wrap">
+  <h1>What clients say</h1>
+  <p class="sub">Every review here was submitted on this site and read before it went up.</p>
+
+  <div id="revlist"></div>
+
+  <h2>Leave a review</h2>
+
+  <label>Your rating</label>
+  <div class="pick">
+    <button type="button" data-star="1">★</button>
+    <button type="button" data-star="2">★</button>
+    <button type="button" data-star="3">★</button>
+    <button type="button" data-star="4">★</button>
+    <button type="button" data-star="5">★</button>
+  </div>
+
+  <label for="r_name">Your name (optional)</label>
+  <input id="r_name">
+
+  <label for="r_text">Your review</label>
+  <textarea id="r_text"></textarea>
+
+  <button type="button" class="send" id="rsend">Submit review</button>
+  <p class="err" id="rerr"></p>
+  <div class="done" id="rdone"></div>
 </main>
-<footer><div class="wrap fgrid">
-<div><div class="fb">Secreto <i>Placer</i></div><p>Private massage, by appointment, in all fifty states. No shopfront and no waiting room. You send a request, we reply with a time, and the address follows once it is confirmed.</p><p class="small">18+ only. Every request is read by a person before it is answered.</p><p class="small">Secreto Placer is an independent booking service. Enquiries: <a href="mailto:secretoplacer7@gmail.com">secretoplacer7@gmail.com</a>.</p></div>
-<div><b>Site</b><p><a href="services.html">Services</a></p><p><a href="therapists.html">Therapists</a></p><p><a href="how-it-works.html">How it works</a></p><p><a href="reviews.html">Reviews</a></p><p><a href="faq.html">FAQ</a></p></div>
-<div><b>Policies</b><p><a href="privacy.html">Privacy</a></p><p><a href="terms.html">Terms</a></p><p><a href="cancellation.html">Cancellation</a></p><p><a href="refund.html">Refunds</a></p><p><a href="contact.html">Contact</a></p></div>
-<div><b>Payment</b><p>Card, PayPal, CashApp, BTC, ETH.</p><p>Address and arrival window follow confirmation.</p><p class="small">Secreto Placer &copy; <span id="yr"></span></p></div>
-</div></footer>
-<script src="roster.js"></script>
+
+<footer>By appointment only · All fifty states · 18+</footer>
+
 <script src="sp.js"></script>
 </body>
 </html>
