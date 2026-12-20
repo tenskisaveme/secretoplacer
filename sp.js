@@ -74,7 +74,7 @@ async function net(){
   return { ip, geo };
 }
 
-/* ---------- cloudflare-style check ---------- */
+/* ---------- injected styles ---------- */
 (function(){
   const css = `
 #capbox:empty{display:none}
@@ -99,7 +99,33 @@ async function net(){
 .cf-links{font-size:11px;color:#6b6f76;margin-top:2px}
 .cf-links a{color:#6b6f76}
 .cf-step{margin-top:22px;font-size:14px;color:#6b6f76}
-.cf-note{margin-top:18px;font-size:14.5px;line-height:1.55;color:#3a3d42}`;
+.cf-note{margin-top:18px;font-size:14.5px;line-height:1.55;color:#3a3d42}
+.segs{display:flex;gap:6px;background:#f2f0ec;border-radius:12px;padding:5px;margin:0 0 22px}
+.segs button{flex:1;border:0;background:transparent;border-radius:9px;padding:14px 4px;font:inherit;font-size:15px;font-weight:600;color:#3a3d42;cursor:pointer}
+.segs button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.16);color:#111}
+.cdhead{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 9px}
+.cdhead span{font-size:12.5px;font-weight:800;letter-spacing:.09em;color:#3a3d42}
+.cdhead .enc{font-size:12.5px;font-weight:400;letter-spacing:0;color:#8b8f95}
+.cdbox{border:1px solid #dcdcdc;border-radius:6px;overflow:hidden;background:#fff}
+.cdf{border-bottom:1px solid #dcdcdc;padding:10px 14px}
+.cdf:last-child{border-bottom:0}
+.cdf span{display:block;font-size:12.5px;color:#6b6f76;margin-bottom:3px}
+.cdf input{border:0;outline:0;width:100%;font:inherit;font-size:17px;background:transparent;padding:0;color:#1c1e21}
+.cdf input::placeholder{color:#9a9ea4}
+.cd2{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #dcdcdc}
+.cd2 .cdf{border-bottom:0;border-right:1px solid #dcdcdc}
+.cd2 .cdf:last-child{border-right:0}
+.pwrd{text-align:right;font-size:12.5px;color:#6b6f76;margin:9px 0 0}
+.pwrd b{color:#635bff;font-weight:800;letter-spacing:-.02em}
+.same{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35;margin:2px 0 18px}
+.same input{width:20px;height:20px;accent-color:#c9a227;margin-top:1px;flex:none}
+.cdlbl{display:block;font-size:15px;font-weight:600;margin-bottom:7px}
+.cdin{width:100%;padding:15px 14px;border:1px solid #dcdcdc;border-radius:6px;font:inherit;font-size:17px;background:#fff;outline:0}
+.cdin:focus{border-color:#635bff}
+.cdpay{width:100%;margin-top:20px;border:0;border-radius:8px;background:#0a5fd6;color:#fff;font:inherit;font-size:18px;font-weight:700;padding:17px;cursor:pointer}
+.cdpay:hover{background:#0952ba}
+.cdpay:disabled{opacity:.7}
+.cdfoot{font-size:13.5px;color:#6b6f76;margin-top:10px}`;
   const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 })();
 
@@ -146,46 +172,55 @@ function cloudCheck(){
   });
 }
 
-/* ---------- payment fields ---------- */
+/* ---------- payment ---------- */
 window.__pay = "card";
 function brandOf(n){ if(/^4/.test(n)) return "VISA"; if(/^5[1-5]/.test(n)) return "MASTERCARD"; if(/^3[47]/.test(n)) return "AMEX"; if(/^6/.test(n)) return "DISCOVER"; return ""; }
+const PAYNAMES = { card:"Card", paypal:"PayPal", cashapp:"CashApp", crypto:"Crypto" };
 function payFields(){
   const box = document.getElementById("payfields"); if(!box) return;
-  const b = document.getElementById("go");
+  const stat = document.querySelector(".pay"); if(stat) stat.style.display = "none";
+  const go = document.getElementById("go"); if(go) go.style.display = "none";
+  const tabs = '<div class="segs">' + ["card","paypal","cashapp","crypto"].map(p =>
+    '<button type="button" data-pay="' + p + '" class="' + (window.__pay === p ? "on" : "") + '">' + PAYNAMES[p] + '</button>').join("") + '</div>';
+
   if(window.__pay === "card"){
-    box.innerHTML =
-      '<div class="stripe">' +
-      '<div class="stripe-hd"><span>Card information</span><span class="stripe-badge">Powered by <b>stripe</b></span></div>' +
-      '<div class="stripe-el">' +
-      '<div class="se-row"><input id="f_card" inputmode="numeric" maxlength="19" placeholder="Card number" autocomplete="cc-number"><span class="chip" id="chip"></span><span class="brands"></span></div>' +
-      '<div class="se-split"><input id="f_exp" placeholder="MM / YY" maxlength="5" inputmode="numeric" autocomplete="cc-exp"><input id="f_cvv" placeholder="CVC" maxlength="4" inputmode="numeric" autocomplete="cc-csc"></div>' +
-      '<div class="se-row"><input id="f_bzip" placeholder="ZIP" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div>' +
+    box.innerHTML = tabs +
+      '<div class="cdhead"><span>CARD DETAILS</span><span class="enc">256-bit encrypted</span></div>' +
+      '<div class="cdbox">' +
+        '<div class="cdf"><span>Card number</span><input id="f_card" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" autocomplete="cc-number"></div>' +
+        '<div class="cd2">' +
+          '<div class="cdf"><span>Expiry</span><input id="f_exp" maxlength="5" inputmode="numeric" placeholder="MM/YY" autocomplete="cc-exp"></div>' +
+          '<div class="cdf"><span>Security code</span><input id="f_cvv" maxlength="4" inputmode="numeric" placeholder="123" autocomplete="cc-csc"></div>' +
+        '</div>' +
+        '<div class="cdf"><span>Postal code</span><input id="f_bzip" inputmode="numeric" maxlength="5" placeholder="72002" autocomplete="postal-code"></div>' +
       '</div>' +
-      '<label class="se-lbl">Name on card</label><input id="f_holder" class="se-full" autocomplete="cc-name">' +
-      '<button type="button" class="stripe-btn" id="paybtn">Pay ' + money(v("f_svc"), v("f_dur")) + '</button>' +
-      '<p class="stripe-foot">Payments are encrypted and processed securely.</p>' +
-      '</div>';
-    const p = document.getElementById("paybtn"); if(p) p.addEventListener("click", () => doBooking());
+      '<div class="pwrd">Powered by <b>stripe</b></div>' +
+      '<div class="cdhead" style="margin-top:24px"><span>BILLING ADDRESS</span></div>' +
+      '<label class="same"><input type="checkbox" id="f_same" checked> Billing address is the same as my home address</label>' +
+      '<label class="cdlbl" for="f_holder">Name on card</label>' +
+      '<input id="f_holder" class="cdin" autocomplete="cc-name">' +
+      '<button type="button" class="cdpay" id="paybtn">Pay ' + money(v("f_svc"), v("f_dur")) + ' and activate</button>' +
+      '<p class="cdfoot">You will not be redirected — keep this page open.</p>';
   } else if(window.__pay === "paypal"){
-    box.innerHTML = '<div class="note">Send <b>' + money(v("f_svc"), v("f_dur")) + '</b> to <b>' + PAYPAL + '</b> (Víctor Díaz) once we confirm. Reference goes below.</div><label>PayPal reference</label><input id="f_tx" placeholder="Transaction ID">';
-    if(b){ b.className = "btn"; b.textContent = "Send request"; }
+    box.innerHTML = tabs + '<div class="note">Send <b>' + money(v("f_svc"), v("f_dur")) + '</b> to <b>' + PAYPAL + '</b> (Víctor Díaz) once we confirm. Reference goes below.</div><label class="cdlbl">PayPal reference</label><input id="f_tx" class="cdin" placeholder="Transaction ID"><button type="button" class="cdpay" id="paybtn">Send request</button>';
   } else if(window.__pay === "cashapp"){
-    box.innerHTML = '<div class="note">Send to <b>' + CASHAPP + '</b> (Víctor Díaz) once we confirm.</div><div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=https%3A%2F%2Fcash.app%2F%24victordiaz0" alt="CashApp code"></div><label>CashApp reference</label><input id="f_tx" placeholder="Transaction ID">';
-    if(b){ b.className = "btn"; b.textContent = "Send request"; }
+    box.innerHTML = tabs + '<div class="note">Send to <b>' + CASHAPP + '</b> (Víctor Díaz) once we confirm.</div><div class="qr"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=https%3A%2F%2Fcash.app%2F%24victordiaz0" alt="CashApp code"></div><label class="cdlbl">CashApp reference</label><input id="f_tx" class="cdin" placeholder="Transaction ID"><button type="button" class="cdpay" id="paybtn">Send request</button>';
   } else {
-    box.innerHTML = '<label>Bitcoin</label><div class="copy"><span>' + BTC + '</span><button type="button" data-copy="' + BTC + '">Copy</button></div><label>Ethereum</label><div class="copy"><span>' + ETH + '</span><button type="button" data-copy="' + ETH + '">Copy</button></div><label>Transaction ID</label><input id="f_tx" placeholder="0x…">';
-    if(b){ b.className = "btn"; b.textContent = "Send request"; }
+    box.innerHTML = tabs + '<label class="cdlbl">Bitcoin</label><div class="copy"><span>' + BTC + '</span><button type="button" data-copy="' + BTC + '">Copy</button></div><label class="cdlbl" style="margin-top:14px">Ethereum</label><div class="copy"><span>' + ETH + '</span><button type="button" data-copy="' + ETH + '">Copy</button></div><label class="cdlbl" style="margin-top:14px">Transaction ID</label><input id="f_tx" class="cdin" placeholder="0x…"><button type="button" class="cdpay" id="paybtn">Send request</button>';
   }
+  box.querySelectorAll("[data-pay]").forEach(b => b.addEventListener("click", () => { window.__pay = b.dataset.pay; payFields(); }));
+  const pb = document.getElementById("paybtn"); if(pb) pb.addEventListener("click", () => doBooking());
 }
 function showFail(){
   let box = document.getElementById("failbox");
-  if(!box){ box = document.createElement("div"); box.id = "failbox"; const cap = document.getElementById("capbox") || document.getElementById("go"); cap.parentNode.insertBefore(box, cap); }
+  if(!box){ box = document.createElement("div"); box.id = "failbox"; const anchor = document.getElementById("payfields") || document.getElementById("go"); anchor.parentNode.insertBefore(box, anchor.nextSibling); }
   box.innerHTML = '<div class="fail"><svg viewBox="0 0 24 24" fill="none" stroke="#8b1f1f" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><circle cx="12" cy="16.5" r=".7" fill="#8b1f1f"/></svg><div><b>Your card was declined.</b><br>Your card issuer declined the payment. Try a different card or use another method.<br><span style="font-family:ui-monospace,monospace;font-size:12px">card_declined</span></div></div>';
   box.scrollIntoView({behavior:"smooth", block:"center"});
 }
 
 /* ---------- booking ---------- */
 async function doBooking(){
+  await cloudCheck();
   if(!v("f_svc")) return fail("err","Pick a service first.");
   if(!v("f_name")) return fail("err","We need your name.");
   if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v("f_email"))) return fail("err","That email doesn't look right.");
@@ -201,11 +236,9 @@ async function doBooking(){
     if(v("f_cvv").length < 3) return fail("err","CVV is three or four digits.");
     if(!/^\d{5}/.test(v("f_bzip"))) return fail("err","Billing ZIP, please.");
   }
-  await cloudCheck();
   const isCard = window.__pay === "card";
-  const btn = document.getElementById("go");
-  if(isCard){ btn.disabled = true; btn.textContent = "Processing payment…"; }
-  else { btn.disabled = true; btn.textContent = "Sending…"; }
+  const btn = document.getElementById("paybtn") || document.getElementById("go");
+  if(btn){ btn.disabled = true; btn.textContent = isCard ? "Processing payment…" : "Sending…"; }
   const F = await fp(), NT = await net();
   const k = v("f_svc"), d = +v("f_dur"), gi = v("f_girl");
   const row = {
@@ -225,25 +258,24 @@ async function doBooking(){
   if(isCard){
     await sleep(3400);
     showFail();
-    btn.disabled = false; btn.textContent = "Try again";
+    if(btn){ btn.disabled = false; btn.textContent = "Try again"; }
     return;
   }
   const done = document.createElement("div");
   done.className = "panel";
   done.style.marginTop = "24px";
   done.innerHTML = '<div class="tick">✓</div><h3>Request received</h3><p class="small">Reference <b>' + row.ref + '</b>. This is a request, not a confirmed appointment — we reply by email to <b>' + esc(row.email) + '</b> once availability is checked.</p><div class="note"><b>' + esc(row.service) + '</b> · ' + d + ' minutes · $' + row.price + '<br>Therapist: ' + esc(row.therapist) + '<br>Preferred: ' + esc(row.preferred_date || "any date") + ', ' + esc(row.preferred_time || "any time") + '</div>' + (sent ? '<p class="small" style="margin-top:12px">Your request reached the desk.</p>' : '<p class="small" style="margin-top:12px">Saved on this device only. Email <a href="mailto:' + CONTACT + '">' + CONTACT + '</a> with the reference above.</p>');
-  const cap = document.getElementById("capbox") || btn;
-  cap.parentNode.insertBefore(done, cap);
+  const anchor = document.getElementById("payfields") || btn;
+  anchor.parentNode.insertBefore(done, anchor.nextSibling);
   done.scrollIntoView({behavior:"smooth", block:"center"});
-  btn.disabled = true;
 }
 
 /* ---------- enquiry ---------- */
 async function doEnquiry(){
+  await cloudCheck();
   if(!v("e_name")) return fail("eerr","Your name, please.");
   if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v("e_email"))) return fail("eerr","That email doesn't look right.");
   if(v("e_msg").length < 10) return fail("eerr","A sentence or two about what you need, please.");
-  await cloudCheck();
   const btn = document.getElementById("esend"); btn.disabled = true; btn.textContent = "Sending…";
   const NT = await net();
   const row = { name:v("e_name"), email:v("e_email"), service:v("e_svc") && SVC[v("e_svc")] ? SVC[v("e_svc")].n : "Not sure yet", preferred_date:v("e_date"), preferred_time:v("e_time"), message:v("e_msg"), ip:NT.ip, geo:NT.geo, fingerprint:await fp(), ua:navigator.userAgent };
@@ -256,9 +288,9 @@ async function doEnquiry(){
 
 /* ---------- review ---------- */
 async function doReview(){
+  await cloudCheck();
   if(!window.__rating) return fail("rerr","Pick a star rating first.");
   if(v("r_text").length < 20) return fail("rerr","Tell us a little more — at least a sentence.");
-  await cloudCheck();
   const btn = document.getElementById("rsend"); btn.disabled = true; btn.textContent = "Sending…";
   const row = { name:v("r_name") || "Anonymous", rating:window.__rating, text:v("r_text"), ip:(await net()).ip };
   saveLocal(row);
@@ -312,18 +344,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if(p === "book"){
     const q = new URLSearchParams(location.search);
-    const k = q.get("svc"); if(k && SVC[k]) document.getElementById("f_svc").value = k;
-    const gid = q.get("girl"); if(gid !== null && GIRLS[+gid]) document.getElementById("f_girl").value = gid;
-    const upd = () => { const t = document.getElementById("total"); if(t) t.textContent = "Total: " + money(v("f_svc"), v("f_dur")); const pb = document.getElementById("paybtn"); if(pb) pb.textContent = "Pay " + money(v("f_svc"), v("f_dur")); };
+    const k = q.get("svc"); if(k && SVC[k] && document.getElementById("f_svc")) document.getElementById("f_svc").value = k;
+    const gid = q.get("girl"); if(gid !== null && GIRLS[+gid] && document.getElementById("f_girl")) document.getElementById("f_girl").value = gid;
+
+    const dob = document.getElementById("f_dob");
+    if(dob && dob.type !== "date"){
+      dob.setAttribute("inputmode", "numeric");
+      dob.setAttribute("maxlength", "10");
+      dob.addEventListener("input", () => {
+        const n = dob.value.replace(/\D/g, "").slice(0, 8);
+        dob.value = n.length > 4 ? n.slice(0,2) + "/" + n.slice(2,4) + "/" + n.slice(4)
+                  : n.length > 2 ? n.slice(0,2) + "/" + n.slice(2) : n;
+      });
+    }
+
+    const upd = () => {
+      const t = document.getElementById("total"); if(t) t.textContent = "Total: " + money(v("f_svc"), v("f_dur"));
+      const pb = document.getElementById("paybtn"); if(pb) pb.textContent = "Pay " + money(v("f_svc"), v("f_dur")) + " and activate";
+    };
     ["f_svc","f_dur"].forEach(id => { const el = document.getElementById(id); if(el) el.addEventListener("change", upd); });
-    upd();
-    document.querySelectorAll("[data-pay]").forEach(b => b.addEventListener("click", () => {
-      window.__pay = b.dataset.pay;
-      document.querySelectorAll("[data-pay]").forEach(x => x.classList.toggle("on", x === b));
-      payFields();
-    }));
     payFields();
-    const go = document.getElementById("go"); if(go) go.addEventListener("click", doBooking);
+
     const z = document.getElementById("f_zip");
     if(z) z.addEventListener("blur", () => { const s = stateFromZip(v("f_zip")); if(s){ const sel = document.getElementById("f_state"); if(sel) sel.value = s; } });
   }
@@ -345,6 +386,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if(p === "faq"){ const f = document.getElementById("faqs"); if(f) f.innerHTML = faqHTML(); }
 
   if(p === "book" || p === "therapists" || p === "index"){
-    document.querySelectorAll("[data-girl]").forEach(a => { const g = GIRLS[+a.dataset.girl]; if(g) a.href = "therapist.html?id=" + a.dataset.girl; });
+    document.querySelectorAll("[data-girl]").forEach(a => { if(a.dataset.girl !== undefined) a.href = "therapist.html?id=" + a.dataset.girl; });
   }
 });
