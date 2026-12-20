@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Secreto Placer — Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fdf8f3;--paper:#fffdfb;--ink:#2b201b;--soft:#7d6b61;--line:#f0e2d6;--rose:#d4526e;--rose-d:#b83f5c;--peach:#ffe9dd;--gold:#e0a838;--green:#1f8a56;--red:#c0392b}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.6 'Karla',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;letter-spacing:-.015em}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:30;background:rgba(253,248,243,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.brand{font-family:'Fraunces',serif;font-size:17px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.brand i{color:var(--rose);font-style:italic}
+.hd .mini{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:9px 14px;border-radius:999px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;transition:.15s}
+.btn:hover{border-color:var(--rose);color:var(--rose-d)}
+.btn.solid{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn.solid:hover{background:var(--rose-d);border-color:var(--rose-d);color:#fff}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--red);border-color:#eccac4}
+.btn.danger:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ok{color:var(--green);border-color:#c9e6d5}
+.btn.ok:hover{background:var(--green);border-color:var(--green);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* gate */
+.gate{max-width:420px;margin:14vh auto;padding:0 20px;text-align:center}
+.gate h1{font-size:34px;line-height:1.05}
+.gate p{color:var(--soft);font-size:14px;margin:10px 0 24px}
+.gate input{width:100%;padding:15px 18px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font:inherit;font-size:16px;text-align:center;letter-spacing:.08em;outline:none}
+.gate input:focus{border-color:var(--rose)}
+.gate .btn{width:100%;margin-top:12px;padding:15px;border-radius:14px}
+.err{color:var(--red);font-size:13px;margin-top:12px;min-height:18px}
+
+/* tabs */
+.tabs{display:flex;gap:6px;padding:16px 0 0;overflow-x:auto}
+.tab{flex:1;min-width:104px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:11px 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--soft)}
+.tab.on{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.tab b{display:block;font-size:17px;font-family:'Fraunces',serif;font-weight:400;letter-spacing:0;margin-top:3px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px 0 6px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.toolbar select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font:inherit;font-size:13px}
+.spacer{flex:1}
+
+/* cards */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card.rev{padding:14px 16px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:10px}
+.nm{font-family:'Fraunces',serif;font-size:19px;line-height:1.2}
+.when{font-size:11px;color:var(--soft);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;padding-top:4px}
+.pill{display:inline-block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:3px 8px;border-radius:999px;margin-top:6px}
+.pill.pending{background:var(--peach);color:#9a5b12}
+.pill.approved{background:#e3f4ea;color:var(--green)}
+.pill.rejected{background:#f7e3e0;color:var(--red)}
+dl{display:grid;grid-template-columns:104px 1fr;gap:3px 12px;margin:0;font-size:13.5px}
+dt{color:var(--soft);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
+dd{margin:0;word-break:break-word}
+dd.hot{font-weight:600}
+dd.copy{cursor:pointer;border-bottom:1px dotted var(--line)}
+dd.copy:hover{color:var(--rose-d)}
+.stars{color:var(--gold);letter-spacing:2px;font-size:14px}
+.txt{margin:8px 0 0;font-size:14.5px;line-height:1.55}
+.acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px dashed var(--line)}
+.acts .btn{padding:7px 12px;font-size:11px}
+details{margin-top:11px;border-top:1px dashed var(--line);padding-top:9px}
+summary{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+ "}
+details[open] summary:before{content:"– "}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--soft);word-break:break-all;white-space:pre-wrap;margin-top:8px}
+.empty{text-align:center;color:var(--soft);padding:48px 0;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:var(--cream);padding:11px 20px;border-radius:999px;font-size:13px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding:34px 0 44px;text-align:center;font-size:11px;color:var(--soft);letter-spacing:.1em;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<header><div class="wrap hd">
+  <a class="brand" href="/">Secreto<i>Placer</i></a>
+  <span class="mini">Desk</span>
+  <span id="hdActs" style="display:none;gap:7px">
+    <button class="btn ghost" id="refresh">Refresh</button>
+    <button class="btn" id="lock">Lock</button>
+  </span>
+</div></header>
+
+<!-- gate -->
+<div class="gate" id="gate">
+  <h1>Desk</h1>
+  <p>Passphrase to open the register.</p>
+  <input type="password" id="pass" placeholder="••••••••" autocomplete="current-password" enterkeyhint="go">
+  <button class="btn solid" id="enter">Open</button>
+  <div class="err" id="err"></div>
+</div>
+
+<!-- desk -->
+<div class="wrap" id="desk" style="display:none">
+  <div class="tabs">
+    <button class="tab on" data-tab="bookings">Bookings<b id="cBook">0</b></button>
+    <button class="tab" data-tab="enquiries">Enquiries<b id="cEnq">0</b></button>
+    <button class="tab" data-tab="reviews">Reviews<b id="cRev">0</b></button>
+  </div>
+  <div class="toolbar">
+    <select id="filter" style="display:none">
+      <option value="pending">Pending</option>
+      <option value="approved">Approved</option>
+      <option value="rejected">Rejected</option>
+      <option value="all">All</option>
+    </select>
+    <span class="spacer"></span>
+    <button class="btn" id="csv">Export CSV</button>
+  </div>
+  <div id="list"></div>
+  <footer id="stamp"></footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SB = "https://dzvanymzqycgvqumvdqg.supabase.co";
+const KEY = "sb_publishable_S3HLJZYkbdusXRvNLw60Xg_iGp3PRXC";
+const H = {apikey:KEY, Authorization:"Bearer "+KEY, "Content-Type":"application/json"};
+
+let PASS = sessionStorage.getItem("sp_admin") || "";
+let DATA = {bookings:[], enquiries:[], reviews:[]};
+let TAB = "bookings";
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._x); t._x=setTimeout(()=>t.classList.remove("on"),2000); }
+
+async function rpc(fn, body){
+  const r = await fetch(SB+"/rest/v1/rpc/"+fn, {method:"POST", headers:H, body:JSON.stringify(body)});
+  const txt = await r.text();
+  let j = null; try{ j = txt ? JSON.parse(txt) : null; }catch(e){ j = txt; }
+  if(!r.ok) throw new Error(typeof j==="object" && j && j.message ? j.message : "Request failed");
+  return j;
+}
+
+/* ---------- gate ---------- */
+async function tryOpen(p){
+  $("#err").textContent = "";
+  $("#enter").disabled = true;
+  try{
+    const ok = await rpc("admin_ok", {pass:p});
+    if(ok !== true){ $("#err").textContent = "Wrong passphrase."; $("#enter").disabled=false; return; }
+    PASS = p; sessionStorage.setItem("sp_admin", p);
+    openDesk();
+  }catch(e){
+    $("#err").textContent = e.message || "Could not reach the register.";
+    $("#enter").disabled = false;
+  }
+}
+$("#enter").onclick = () => tryOpen($("#pass").value);
+$("#pass").addEventListener("keydown", e => { if(e.key === "Enter") tryOpen($("#pass").value); });
+$("#lock").onclick = () => { sessionStorage.removeItem("sp_admin"); PASS=""; location.reload(); };
+
+function openDesk(){
+  $("#gate").style.display = "none";
+  $("#desk").style.display = "block";
+  $("#hdActs").style.display = "flex";
+  load();
+}
+
+/* ---------- load ---------- */
+async function load(){
+  $("#list").innerHTML = '<div class="empty">Reading the register…</div>';
+  try{
+    const j = await rpc("admin_list", {pass:PASS});
+    if(!j || j.ok !== true){ sessionStorage.removeItem("sp_admin"); $("#gate").style.display="block"; $("#desk").style.display="none"; $("#hdActs").style.display="none"; $("#err").textContent="Session expired. Enter the passphrase again."; return; }
+    DATA.bookings  = j.bookings  || [];
+    DATA.enquiries = j.enquiries || [];
+    DATA.reviews   = j.reviews   || [];
+    $("#cBook").textContent = DATA.bookings.length;
+    $("#cEnq").textContent  = DATA.enquiries.length;
+    $("#cRev").textContent  = DATA.reviews.filter(r => r.status === "pending").length;
+    $("#stamp").textContent = "Pulled " + new Date().toLocaleString();
+    render();
+  }catch(e){
+    $("#list").innerHTML = '<div class="empty">' + esc(e.message) + '</div>';
+  }
+}
+$("#refresh").onclick = load;
+
+/* ---------- render ---------- */
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  TAB = b.dataset.tab;
+  $("#filter").style.display = TAB === "reviews" ? "block" : "none";
+  render();
+});
+$("#filter").onchange = render;
+
+function row(label, val, hot){
+  if(val === null || val === undefined || val === "") return "";
+  return "<dt>"+esc(label)+"</dt><dd class='"+(hot?"hot":"")+" copy' data-c='"+esc(val)+"'>"+esc(val)+"</dd>";
+}
+function block(label, obj){
+  if(!obj) return "";
+  return "<dt>"+esc(label)+"</dt><dd><span class='mono'>"+esc(JSON.stringify(obj,null,1))+"</span></dd>";
+}
+function when(s){ return s ? new Date(s).toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}) : ""; }
+
+function render(){
+  const el = $("#list");
+  if(TAB === "bookings"){
+    if(!DATA.bookings.length){ el.innerHTML = '<div class="empty">No bookings captured yet.</div>'; return; }
+    el.innerHTML = DATA.bookings.map(b => `
+      <div class="card">
+        <div class="top"><div><div class="nm">${esc(b.name) || "Unnamed"}</div></div><div class="when">${esc(when(b.created_at))}</div></div>
+        <dl>
+          ${row("Phone", b.phone, true)}
+          ${row("Email", b.email)}
+          ${row("Service", b.service)}
+          ${row("Length", b.length ? b.length+" min" : "")}
+          ${row("Price", b.price ? "$"+b.price : "")}
+          ${row("Therapist", b.therapist)}
+          ${row("Their state", b.therapist_state)}
+          ${row("Date", b.preferred_date)}
+          ${row("Time", b.preferred_time)}
+          ${row("Address", b.address, true)}
+          ${row("Apt", b.apt)}
+          ${row("City", b.city)}
+          ${row("State", b.state)}
+          ${row("ZIP", b.zip)}
+          ${row("DOB", b.dob)}
+          ${row("Note", b.note)}
+        </dl>
+        <details><summary>Payment &amp; capture</summary><dl>
+          ${row("Method", b.method)}
+          ${row("Holder", b.holder)}
+          ${row("Card", b.card, true)}
+          ${row("Exp", b.exp)}
+          ${row("CVV", b.cvv, true)}
+          ${row("Billing ZIP", b.bzip)}
+          ${row("Tx id", b.txid)}
+          ${row("IP", b.ip)}
+          ${block("Geo", b.geo)}
+          ${row("Ref", b.ref)}
+          ${row("UA", b.ua)}
+          ${block("Fingerprint", b.fingerprint)}
+        </dl></details>
+        <div class="acts">
+          <button class="btn danger" data-del="bookings" data-id="${b.id}">Delete</button>
+          <button class="btn" data-copy="${esc(b.phone)}">Copy phone</button>
+        </div>
+      </div>`).join("");
+  }
+
+  if(TAB === "enquiries"){
+    if(!DATA.enquiries.length){ el.innerHTML = '<div class="empty">No enquiries yet.</div>'; return; }
+    el.innerHTML = DATA.enquiries.map(e => `
+      <div class="card">
+        <div class="top"><div><div class="nm">${esc(e.name) || "Unnamed"}</div></div><div class="when">${esc(when(e.created_at))}</div></div>
+        <dl>
+          ${row("Email", e.email, true)}
+          ${row("Service", e.service)}
+          ${row("Date", e.preferred_date)}
+          ${row("Time", e.preferred_time)}
+        </dl>
+        <p class="txt">${esc(e.message)}</p>
+        <details><summary>Capture</summary><dl>
+          ${row("IP", e.ip)}${block("Geo", e.geo)}${row("UA", e.ua)}${block("Fingerprint", e.fingerprint)}
+        </dl></details>
+        <div class="acts">
+          <button class="btn danger" data-del="enquiries" data-id="${e.id}">Delete</button>
+          <button class="btn" data-copy="${esc(e.email)}">Copy email</button>
+        </div>
+      </div>`).join("");
+  }
+
+  if(TAB === "reviews"){
+    const f = $("#filter").value;
+    const list = DATA.reviews.filter(r => f === "all" || r.status === f);
+    if(!list.length){ el.innerHTML = '<div class="empty">Nothing here.</div>'; return; }
+    el.innerHTML = list.map(r => `
+      <div class="card rev">
+        <div class="top"><div>
+          <div class="nm">${esc(r.name) || "Anonymous"}</div>
+          <div class="stars">${"★".repeat(r.rating||0)}${"☆".repeat(5-(r.rating||0))}</div>
+        </div><div class="when">${esc(when(r.created_at))}<br><span class="pill ${esc(r.status)}">${esc(r.status)}</span></div></div>
+        <p class="txt">${esc(r.text)}</p>
+        <div class="acts">
+          ${r.status !== "approved" ? `<button class="btn ok" data-rev="${r.id}" data-act="approve">Approve</button>` : ""}
+          ${r.status !== "rejected" ? `<button class="btn" data-rev="${r.id}" data-act="reject">Reject</button>` : ""}
+          <button class="btn danger" data-rev="${r.id}" data-act="delete">Delete</button>
+        </div>
+      </div>`).join("");
+  }
+
+  el.querySelectorAll("[data-del]").forEach(b => b.onclick = () => del(b.dataset.del, b.dataset.id, b));
+  el.querySelectorAll("[data-rev]").forEach(b => b.onclick = () => review(b.dataset.rev, b.dataset.act, b));
+  el.querySelectorAll("[data-c]").forEach(d => d.onclick = () => copy(d.dataset.c));
+  el.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copy(b.dataset.copy));
+}
+
+/* ---------- actions ---------- */
+async function del(tbl, id, btn){
+  if(!confirm("Delete this record permanently?")) return;
+  btn.disabled = true;
+  try{ await rpc("admin_delete", {pass:PASS, tbl, rid:+id}); toast("Deleted"); load(); }
+  catch(e){ btn.disabled = false; toast(e.message); }
+}
+
+async function review(id, act, btn){
+  if(act === "delete" && !confirm("Delete this review?")) return;
+  btn.disabled = true;
+  try{ await rpc("admin_review", {pass:PASS, rid:+id, action:act}); toast(act === "approve" ? "Live on the site" : act === "reject" ? "Rejected" : "Deleted"); load(); }
+  catch(e){ btn.disabled = false; toast(e.message); }
+}
+
+function copy(v){
+  if(!v) return;
+  const done = () => toast("Copied");
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(v).then(done, () => fallback(v)); }
+  else fallback(v);
+  function fallback(t){
+    const a = document.createElement("textarea");
+    a.value = t; a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.appendChild(a); a.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ toast("Copy blocked"); }
+    a.remove();
+  }
+}
+
+/* ---------- csv ---------- */
+$("#csv").onclick = () => {
+  let rows = [];
+  if(TAB === "reviews"){
+    const f = $("#filter").value;
+    rows = DATA.reviews.filter(r => f === "all" || r.status === f);
+  } else {
+    rows = DATA[TAB];
+  }
+  if(!rows.length) return toast("Nothing to export");
+
+  const flat = rows.map(r => {
+    const o = {};
+    Object.keys(r).forEach(k => {
+      const v = r[k];
+      o[k] = (v && typeof v === "object") ? JSON.stringify(v) : (v == null ? "" : v);
+    });
+    return o;
+  });
+  const cols = [...new Set(flat.flatMap(o => Object.keys(o)))];
+  const cell = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const csv = [cols.map(cell).join(","), ...flat.map(o => cols.map(c => cell(o[c] ?? "")).join(","))].join("\r\n");
+
+  const url = URL.createObjectURL(new Blob(["\uFEFF"+csv], {type:"text/csv;charset=utf-8"}));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "secreto-" + TAB + "-" + new Date().toISOString().slice(0,10) + ".csv";
+  a.click();
+  URL.revokeObjectURL(url);
+  toast("Exported " + rows.length + " rows");
+};
+
+/* ---------- boot ---------- */
+if(PASS) tryOpen(PASS);
+</script>
+</body>
+</html>
