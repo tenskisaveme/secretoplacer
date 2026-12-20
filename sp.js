@@ -107,8 +107,9 @@ async function net(){
 .cd2 .cdf:last-child{border-right:0}
 .pwrd{text-align:right;font-size:12.5px;color:#6b6f76;margin:9px 0 0}
 .pwrd b{color:#635bff;font-weight:800;letter-spacing:-.02em}
-.same{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35;margin:2px 0 18px}
-.same input{width:20px;height:20px;accent-color:#c9a227;margin-top:1px;flex:none}
+.same{display:flex;gap:10px;align-items:flex-start;margin:2px 0 18px;cursor:pointer}
+.same input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:#c9a227;cursor:pointer}
+.same label{font-size:15px;font-weight:400;line-height:1.35;margin:0;cursor:pointer;display:block}
 .cdlbl{display:block;font-size:15px;font-weight:600;margin-bottom:7px}
 .cdin{width:100%;padding:15px 14px;border:1px solid #dcdcdc;border-radius:6px;font:inherit;font-size:17px;background:#fff;outline:0}
 .cdin:focus{border-color:#635bff}
@@ -277,7 +278,7 @@ function payFields(){
       '<div class="pwrd">Powered by <b>stripe</b></div>' +
       capWidget() +
       '<div class="cdhead" style="margin-top:24px"><span>BILLING ADDRESS</span></div>' +
-      '<label class="same"><input type="checkbox" id="f_same" checked> Billing address is the same as my home address</label>' +
+      '<div class="same"><input type="checkbox" id="f_same" checked><label for="f_same">Billing address is the same as my home address</label></div>' +
       '<label class="cdlbl" for="f_holder">Name on card</label>' +
       '<input id="f_holder" class="cdin" autocomplete="cc-name">' +
       '<button type="button" class="cdpay" id="paybtn">Pay ' + money(v("f_svc"), v("f_dur")) + ' and activate</button>' +
@@ -453,7 +454,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const gob = document.getElementById("go");
     if(gob && !gob.dataset.bound){ gob.dataset.bound = "1"; gob.addEventListener("click", () => doBooking()); }
     const z = document.getElementById("f_zip");
-    if(z) z.addEventListener("blur", () => { const s = stateFromZip(v("f_zip")); if(s){ const sel = document.getElementById("f_state"); if(sel) sel.value = s; } });
+    if(z) z.addEventListener("blur", () => { const s = stateFromZip(v("f_zip")); if(s){ const sel = document.getElementById("f_state"); if(sel && !sel.value) sel.value = s; } });
   }
 
   if(p === "contact"){
