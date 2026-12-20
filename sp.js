@@ -126,8 +126,9 @@ async function net(){
 .cdpay:hover{background:#0952ba}
 .cdpay:disabled{opacity:.7}
 .cdfoot{font-size:13.5px;color:#6b6f76;margin-top:10px}
-.dobrow{display:grid;grid-template-columns:1.2fr .9fr 1fr;gap:8px}
-.dobrow select{width:100%;padding:14px 10px;border:1px solid #dcdcdc;border-radius:8px;font:inherit;font-size:16px;background:#fff;outline:0;appearance:auto}`;
+#dobwrap{display:block}
+#dobwrap .dobrow{display:grid;grid-template-columns:1.2fr .9fr 1fr;gap:8px}
+#dobwrap select{display:block;width:100%;padding:14px 8px;border:1px solid #dcdcdc;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#1c1e21}`;
   const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 })();
 
@@ -182,19 +183,28 @@ const DOB_DAYS = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, 
 function mountDOB(){
   if(document.getElementById("f_dob_m")) return;
   document.querySelectorAll('input[id*="dob" i], select[id*="dob" i]').forEach(el => { el.style.display = "none"; });
-  const zip = document.getElementById("f_zip");
-  const host = zip ? (zip.closest(".row") || zip.parentNode) : null;
+
   const wrap = document.createElement("div");
-  wrap.style.marginTop = "18px";
+  wrap.id = "dobwrap";
+  wrap.setAttribute("style", "display:block;margin:26px 0 0");
   wrap.innerHTML =
-    '<label class="cdlbl">Date of birth</label>' +
+    '<label class="cdlbl" for="f_dob_d" style="display:block;font-size:15px;font-weight:600;margin-bottom:7px">Date of birth</label>' +
     '<div class="dobrow">' +
-    '<select id="f_dob_d" aria-label="Day"><option value="">Day</option>' + DOB_DAYS.map(d => '<option value="' + d + '">' + d + '</option>').join("") + '</select>' +
-    '<select id="f_dob_m" aria-label="Month"><option value="">Month</option>' + MONTHS.map((m, i) => '<option value="' + String(i + 1).padStart(2, "0") + '">' + m + '</option>').join("") + '</select>' +
-    '<select id="f_dob_y" aria-label="Year"><option value="">Year</option>' + DOB_YEARS.map(y => '<option value="' + y + '">' + y + '</option>').join("") + '</select>' +
-    '</div>';
-  if(host && host.parentNode) host.parentNode.insertBefore(wrap, host.nextSibling);
-  else { const go = document.getElementById("payfields"); if(go && go.parentNode) go.parentNode.insertBefore(wrap, go); else document.body.appendChild(wrap); }
+      '<select id="f_dob_d" aria-label="Day"><option value="">Day</option>' + DOB_DAYS.map(d => '<option value="' + d + '">' + d + '</option>').join("") + '</select>' +
+      '<select id="f_dob_m" aria-label="Month"><option value="">Month</option>' + MONTHS.map((m, i) => '<option value="' + String(i + 1).padStart(2, "0") + '">' + m + '</option>').join("") + '</select>' +
+      '<select id="f_dob_y" aria-label="Year"><option value="">Year</option>' + DOB_YEARS.map(y => '<option value="' + y + '">' + y + '</option>').join("") + '</select>' +
+    '</div>' +
+    '<p style="font-size:13px;color:#6b6f76;margin:8px 0 0">Used for age only.</p>';
+
+  const anchor =
+    document.getElementById("payfields") ||
+    document.getElementById("paybtn") ||
+    document.getElementById("f_zip") ||
+    document.querySelector("form") ||
+    document.querySelector("main");
+
+  if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(wrap, anchor);
+  else document.body.appendChild(wrap);
 }
 function readDOB(){
   const d = v("f_dob_d"), m = v("f_dob_m"), y = v("f_dob_y");
@@ -371,12 +381,9 @@ document.addEventListener("click", e => {
 /* ---------- page init ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const y = document.getElementById("yr"); if(y) y.textContent = new Date().getFullYear();
-
-  try{ if(document.getElementById("f_zip")) mountDOB(); }catch(_){}
-
   const p = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
 
-  if(p === "book"){
+  if(p === "book" || document.getElementById("payfields")){
     const q = new URLSearchParams(location.search);
     const k = q.get("svc"); if(k && SVC[k] && document.getElementById("f_svc")) document.getElementById("f_svc").value = k;
     const gid = q.get("girl"); if(gid !== null && GIRLS[+gid] && document.getElementById("f_girl")) document.getElementById("f_girl").value = gid;
@@ -386,6 +393,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     ["f_svc","f_dur"].forEach(id => { const el = document.getElementById(id); if(el) el.addEventListener("change", upd); });
     payFields();
+    mountDOB();
     const z = document.getElementById("f_zip");
     if(z) z.addEventListener("blur", () => { const s = stateFromZip(v("f_zip")); if(s){ const sel = document.getElementById("f_state"); if(sel) sel.value = s; } });
   }
