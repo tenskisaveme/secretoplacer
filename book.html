@@ -4,33 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Book — Secreto Placer</title>
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sp.css">
 <style>
 body{margin:0;background:#fdf8f3;color:#2b201b;font:17px/1.6 'Karla',system-ui,sans-serif}
-h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;letter-spacing:-.01em}
 a{color:#b83f5c}
 .wrap{max-width:620px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid #f0e2d6;background:rgba(253,248,243,.95);position:sticky;top:0;z-index:20}
+header{border-bottom:1px solid #f0e2d6;background:rgba(253,248,243,.96);position:sticky;top:0;z-index:20}
 .hd{display:flex;align-items:center;justify-content:space-between;height:60px}
 .brand{font-family:'Fraunces',serif;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;color:#2b201b;font-size:16px}
 .brand i{color:#d4526e;font-style:italic}
 .back{font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#7d6b61}
-h1{font-size:32px;margin:30px 0 6px}
-.sub{color:#7d6b61;font-size:15px;margin:0 0 26px}
-label{display:block;font-size:13px;font-weight:600;margin:16px 0 6px;color:#3a2d26}
-input,select,textarea{width:100%;box-sizing:border-box;padding:14px;border:1px solid #e3d3c6;border-radius:10px;font:inherit;font-size:16px;background:#fffdfb;color:#2b201b;outline:0}
-input:focus,select:focus,textarea:focus{border-color:#d4526e}
-textarea{min-height:90px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.total{margin-top:20px;font-family:'Fraunces',serif;font-size:22px}
-.err{color:#b83f1f;font-size:14px;margin-top:14px;min-height:18px}
-h3{font-size:20px;margin:34px 0 0}
+h1{font-size:32px;line-height:1.1;margin:30px 0 6px}
+.sub{color:#7d6b61;font-size:15px;margin:0 0 10px}
+.rule{border:0;border-top:1px solid #f0e2d6;margin:26px 0 0}
+.fld{margin:16px 0}
+.fld > label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#3a2d26}
+.fld input,.fld select,.fld textarea{width:100%;box-sizing:border-box;padding:14px;border:1px solid #e3d3c6;border-radius:10px;font:inherit;font-size:16px;background:#fffdfb;color:#2b201b;outline:0;appearance:auto}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:#d4526e}
+.fld textarea{min-height:88px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .fld{margin:16px 0}
+.total{font-family:'Fraunces',serif;font-size:22px;margin:22px 0 0}
+.err{color:#b83f1f;font-size:14px;margin:16px 0 0;min-height:18px}
+h3{font-size:20px;margin:34px 0 4px}
 #go{display:none}
-.hint{font-size:13px;color:#7d6b61;margin-top:14px}
-footer{padding:34px 0 50px;text-align:center;font-size:11px;color:#7d6b61;letter-spacing:.1em;text-transform:uppercase}
+.hint{font-size:13px;color:#7d6b61;margin:14px 0 0}
+footer{padding:36px 0 50px;text-align:center;font-size:11px;color:#7d6b61;letter-spacing:.1em;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -42,12 +47,15 @@ footer{padding:34px 0 50px;text-align:center;font-size:11px;color:#7d6b61;letter
 <main class="wrap">
   <h1>Book a session</h1>
   <p class="sub">A request, not a confirmed appointment. We reply by email.</p>
+  <hr class="rule">
 
-  <label for="f_svc">Service</label>
-  <select id="f_svc"><option value="">Choose a service</option></select>
+  <div class="fld">
+    <label for="f_svc">Service</label>
+    <select id="f_svc"><option value="">Choose a service</option></select>
+  </div>
 
-  <div class="row">
-    <div>
+  <div class="two">
+    <div class="fld">
       <label for="f_dur">Length</label>
       <select id="f_dur">
         <option value="30">30 minutes</option>
@@ -55,7 +63,7 @@ footer{padding:34px 0 50px;text-align:center;font-size:11px;color:#7d6b61;letter
         <option value="90">90 minutes</option>
       </select>
     </div>
-    <div>
+    <div class="fld">
       <label for="f_girl">Therapist</label>
       <select id="f_girl"><option value="">Any available</option></select>
     </div>
@@ -65,35 +73,67 @@ footer{padding:34px 0 50px;text-align:center;font-size:11px;color:#7d6b61;letter
 
   <h3>Your details</h3>
 
-  <label for="f_name">Full name</label>
-  <input id="f_name" autocomplete="name">
-
-  <div class="row">
-    <div><label for="f_email">Email</label><input id="f_email" type="email" autocomplete="email"></div>
-    <div><label for="f_phone">Phone</label><input id="f_phone" type="tel" autocomplete="tel"></div>
+  <div class="fld">
+    <label for="f_name">Full name</label>
+    <input id="f_name" autocomplete="name">
   </div>
 
-  <label for="f_addr">Street address</label>
-  <input id="f_addr" autocomplete="street-address">
-
-  <label for="f_apt">Apartment / unit</label>
-  <input id="f_apt">
-
-  <div class="row">
-    <div><label for="f_city">City</label><input id="f_city" autocomplete="address-level2"></div>
-    <div><label for="f_zip">ZIP</label><input id="f_zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div>
+  <div class="two">
+    <div class="fld"><label for="f_email">Email</label><input id="f_email" type="email" autocomplete="email"></div>
+    <div class="fld"><label for="f_phone">Phone</label><input id="f_phone" type="tel" autocomplete="tel"></div>
   </div>
 
-  <label for="f_state">State</label>
-  <select id="f_state"><option value="">Choose your state</option></select>
-
-  <div class="row">
-    <div><label for="f_date">Preferred date</label><input id="f_date" placeholder="YYYY-MM-DD"></div>
-    <div><label for="f_time">Preferred time</label><input id="f_time" placeholder="14:30"></div>
+  <div class="fld">
+    <label for="f_addr">Street address</label>
+    <input id="f_addr" autocomplete="street-address">
   </div>
 
-  <label for="f_note">Anything we should know</label>
-  <textarea id="f_note"></textarea>
+  <div class="fld">
+    <label for="f_apt">Apartment / unit</label>
+    <input id="f_apt">
+  </div>
+
+  <div class="fld">
+    <label for="f_state">State</label>
+    <select id="f_state"><option value="">Choose your state</option></select>
+  </div>
+
+  <div class="two">
+    <div class="fld">
+      <label for="f_city">City</label>
+      <select id="f_city"><option value="">Choose your state first</option></select>
+    </div>
+    <div class="fld">
+      <label for="f_zip">ZIP</label>
+      <input id="f_zip" inputmode="numeric" maxlength="5" autocomplete="postal-code">
+    </div>
+  </div>
+
+  <div class="fld" id="cityotherwrap" style="display:none">
+    <label for="f_city_other">Your city</label>
+    <input id="f_city_other">
+  </div>
+
+  <div class="two">
+    <div class="fld">
+      <label for="f_date">Preferred date</label>
+      <select id="f_date"></select>
+    </div>
+    <div class="fld">
+      <label for="f_time">Preferred time</label>
+      <select id="f_time">
+        <option value="Morning">Morning</option>
+        <option value="Afternoon">Afternoon</option>
+        <option value="Evening">Evening</option>
+        <option value="Night">Night</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="fld">
+    <label for="f_note">Anything we should know</label>
+    <textarea id="f_note"></textarea>
+  </div>
 
   <h3>Payment</h3>
   <div class="pay"><button type="button" data-pay="card">Card</button></div>
@@ -110,18 +150,120 @@ footer{padding:34px 0 50px;text-align:center;font-size:11px;color:#7d6b61;letter
 <script src="sp.js"></script>
 <script>
 (function(){
+  var CITIES = {
+    "Alabama":["Birmingham","Montgomery","Huntsville","Mobile","Tuscaloosa"],
+    "Alaska":["Anchorage","Fairbanks","Juneau","Wasilla"],
+    "Arizona":["Phoenix","Tucson","Mesa","Scottsdale","Tempe"],
+    "Arkansas":["Little Rock","Fort Smith","Fayetteville","Jonesboro"],
+    "California":["Los Angeles","San Diego","San Jose","San Francisco","Sacramento","Fresno"],
+    "Colorado":["Denver","Colorado Springs","Aurora","Boulder","Fort Collins"],
+    "Connecticut":["Hartford","New Haven","Stamford","Bridgeport"],
+    "Delaware":["Wilmington","Dover","Newark","Middletown"],
+    "Florida":["Miami","Orlando","Tampa","Jacksonville","Fort Lauderdale","St. Petersburg"],
+    "Georgia":["Atlanta","Savannah","Augusta","Columbus","Macon"],
+    "Hawaii":["Honolulu","Hilo","Kailua","Kaneohe"],
+    "Idaho":["Boise","Meridian","Nampa","Idaho Falls"],
+    "Illinois":["Chicago","Aurora","Naperville","Springfield","Peoria"],
+    "Indiana":["Indianapolis","Fort Wayne","Evansville","South Bend"],
+    "Iowa":["Des Moines","Cedar Rapids","Davenport","Sioux City"],
+    "Kansas":["Wichita","Overland Park","Kansas City","Topeka"],
+    "Kentucky":["Louisville","Lexington","Bowling Green","Owensboro"],
+    "Louisiana":["New Orleans","Baton Rouge","Shreveport","Lafayette"],
+    "Maine":["Portland","Lewiston","Bangor","South Portland"],
+    "Maryland":["Baltimore","Frederick","Rockville","Annapolis"],
+    "Massachusetts":["Boston","Worcester","Springfield","Cambridge","Lowell"],
+    "Michigan":["Detroit","Grand Rapids","Ann Arbor","Lansing","Flint"],
+    "Minnesota":["Minneapolis","St. Paul","Rochester","Duluth"],
+    "Mississippi":["Jackson","Gulfport","Hattiesburg","Biloxi"],
+    "Missouri":["Kansas City","St. Louis","Springfield","Columbia"],
+    "Montana":["Billings","Missoula","Great Falls","Bozeman"],
+    "Nebraska":["Omaha","Lincoln","Bellevue","Grand Island"],
+    "Nevada":["Las Vegas","Reno","Henderson","North Las Vegas"],
+    "New Hampshire":["Manchester","Nashua","Concord","Dover"],
+    "New Jersey":["Newark","Jersey City","Paterson","Elizabeth","Trenton"],
+    "New Mexico":["Albuquerque","Las Cruces","Santa Fe","Rio Rancho"],
+    "New York":["New York","Buffalo","Rochester","Albany","Syracuse"],
+    "North Carolina":["Charlotte","Raleigh","Greensboro","Durham","Winston-Salem"],
+    "North Dakota":["Fargo","Bismarck","Grand Forks","Minot"],
+    "Ohio":["Columbus","Cleveland","Cincinnati","Toledo","Akron"],
+    "Oklahoma":["Oklahoma City","Tulsa","Norman","Lawton"],
+    "Oregon":["Portland","Salem","Eugene","Bend"],
+    "Pennsylvania":["Philadelphia","Pittsburgh","Allentown","Erie","Harrisburg"],
+    "Rhode Island":["Providence","Warwick","Cranston","Newport"],
+    "South Carolina":["Charleston","Columbia","Greenville","Myrtle Beach"],
+    "South Dakota":["Sioux Falls","Rapid City","Aberdeen","Brookings"],
+    "Tennessee":["Nashville","Memphis","Knoxville","Chattanooga"],
+    "Texas":["Houston","Dallas","Austin","San Antonio","Fort Worth","El Paso"],
+    "Utah":["Salt Lake City","Provo","Ogden","St. George"],
+    "Vermont":["Burlington","Montpelier","Rutland","Barre"],
+    "Virginia":["Virginia Beach","Richmond","Norfolk","Arlington","Alexandria"],
+    "Washington":["Seattle","Spokane","Tacoma","Bellevue","Olympia"],
+    "West Virginia":["Charleston","Huntington","Morgantown","Parkersburg"],
+    "Wisconsin":["Milwaukee","Madison","Green Bay","Kenosha"],
+    "Wyoming":["Cheyenne","Casper","Laramie","Gillette"]
+  };
+
   var svc = document.getElementById("f_svc");
-  var add = function(k, label){ var o = document.createElement("option"); o.value = k; o.textContent = label; svc.appendChild(o); };
   var cg = document.createElement("optgroup"); cg.label = "Classic"; svc.appendChild(cg);
   ORDER.forEach(function(k){ var o = document.createElement("option"); o.value = k; o.textContent = SVC[k].n; cg.appendChild(o); });
   var eg = document.createElement("optgroup"); eg.label = "Erotic"; svc.appendChild(eg);
-  ERO.forEach(function(k){ var o = document.createElement("option"); o.value = k; o.textContent = SVC[k].n; eg.appendChild(o); });
+  ERO.forEach(function(k){ var o = document.createElement("option"); o.value = k; o.textContent = SVC[k].n + " (sexual)"; eg.appendChild(o); });
 
   var st = document.getElementById("f_state");
   ST.forEach(function(s){ var o = document.createElement("option"); o.value = s; o.textContent = s; st.appendChild(o); });
 
   var gi = document.getElementById("f_girl");
   GIRLS.forEach(function(g){ var o = document.createElement("option"); o.value = g.i; o.textContent = g.n + " — " + g.st; gi.appendChild(o); });
+
+  var city = document.getElementById("f_city");
+  var otherWrap = document.getElementById("cityotherwrap");
+  var otherIn = document.getElementById("f_city_other");
+
+  function fillCities(){
+    var list = CITIES[st.value] || [];
+    city.innerHTML = "";
+    if(!list.length){
+      city.innerHTML = '<option value="">Choose your state first</option>';
+      otherWrap.style.display = "none";
+      return;
+    }
+    city.innerHTML = '<option value="">Choose your city</option>' +
+      list.map(function(c){ return '<option value="' + c + '">' + c + '</option>'; }).join("") +
+      '<option value="__other">Other (type it)</option>';
+    otherWrap.style.display = "none";
+    otherIn.value = "";
+  }
+  st.addEventListener("change", fillCities);
+  city.addEventListener("change", function(){
+    var isOther = city.value === "__other";
+    otherWrap.style.display = isOther ? "block" : "none";
+    if(isOther){ otherIn.focus(); }
+  });
+  otherIn.addEventListener("blur", function(){
+    var val = otherIn.value.trim();
+    if(!val) return;
+    var existing = Array.prototype.find.call(city.options, function(o){ return o.value.toLowerCase() === val.toLowerCase(); });
+    if(!existing){ existing = document.createElement("option"); existing.value = val; existing.textContent = val; city.insertBefore(existing, city.options[city.options.length - 1]); }
+    city.value = existing.value;
+    otherWrap.style.display = "none";
+  });
+
+  var dateSel = document.getElementById("f_date");
+  dateSel.innerHTML = '<option value="">Any date</option>';
+  var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var DAY = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  for(var i = 0; i < 45; i++){
+    var d = new Date(); d.setDate(d.getDate() + i);
+    var val = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    var label = i === 0 ? "Today" : i === 1 ? "Tomorrow" : DAY[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()];
+    var o = document.createElement("option"); o.value = val; o.textContent = label; dateSel.appendChild(o);
+  }
+
+  var zip = document.getElementById("f_zip");
+  zip.addEventListener("blur", function(){
+    var s = stateFromZip(zip.value);
+    if(s && !st.value){ st.value = s; fillCities(); }
+  });
 })();
 </script>
 </body>
