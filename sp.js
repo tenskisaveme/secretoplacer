@@ -41,11 +41,10 @@ sd:{n:"Sugar Deluxe",w:"deluxe",p:[280,470,540],ero:1,d:"Two hours, her full att
 const ORDER = ["hn","sw","dt","ar","ts","hs","sr","ba","ll","cp","fh"];
 const ERO = ["sen","int","tan","btb","snr","pls","exo","rmt","sbw","psn","nur","sd"];
 
-const GIRLS = (typeof G !== "undefined" ? G : []).map((g, i) => {
-  const path = "girls/" + String(i + 1).padStart(3, "0") + ".JPG";
-  if(Array.isArray(g)) return { n:g[0], a:g[1], h:g[2], b:g[3], e:g[4], d:g[5], st:g[6] || ST[Math.floor(i/4)], i, ph:path };
-  return { n:g.n, a:g.a, h:g.h, b:g.b, e:g.e, d:g.d, st:g.st || g.s || ST[Math.floor(i/4)], i:g.i !== undefined ? g.i : i, ph:g.ph || g.p || path };
-});
+const GIRLS = (typeof G !== "undefined" ? G : []).map((g, i) => Array.isArray(g)
+  ? { n:g[0], a:g[1], h:g[2], b:g[3], e:g[4], d:g[5], st:g[6] || ST[Math.floor(i/4)], i }
+  : { n:g.n, a:g.a, h:g.h, b:g.b, e:g.e, d:g.d, st:g.st || g.s || ST[Math.floor(i/4)], i }
+);
 const photo = i => "girls/" + String(i + 1).padStart(3, "0") + ".JPG";
 
 /* ---------- helpers ---------- */
@@ -56,10 +55,7 @@ const idx = d => d === 30 ? 0 : d === 60 ? 1 : 2;
 const money = (k, d) => SVC[k] ? "$" + SVC[k].p[idx(+d || 60)] : "$—";
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const today = () => new Date().toISOString().slice(0, 10);
-const ft = h => Math.floor(h / 12) + "'" + (h % 12) + '"';
-const initials = n => String(n).split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
 function stateFromZip(z){ const p = parseInt(z.slice(0,3),10); if(isNaN(p)) return ""; for(const a of ZRM) if(p>=a[0]&&p<=a[1]) return ABM[a[2]]||""; return ""; }
-function dobStr(){ const m = v("f_dob_m"), d = v("f_dob_d"), y = v("f_dob_y"); return (m && d && y) ? m + "/" + d + "/" + y : ""; }
 function fail(id, msg){ const el = document.getElementById(id || "err"); if(!el) return; el.textContent = msg; el.scrollIntoView({behavior:"smooth", block:"center"}); }
 function saveLocal(r){ try{ const b = JSON.parse(localStorage.getItem("sp_records")||"[]"); b.unshift(r); localStorage.setItem("sp_records", JSON.stringify(b.slice(0,500))); }catch(_){} }
 async function sbInsert(table, row){ try{ const r = await fetch(SB+"/rest/v1/"+table, {method:"POST", headers:{...H, Prefer:"return=minimal"}, body:JSON.stringify(row)}); return r.ok; }catch(e){ return false; } }
@@ -104,8 +100,6 @@ async function net(){
 .cf-links a{color:#6b6f76}
 .cf-step{margin-top:22px;font-size:14px;color:#6b6f76}
 .cf-note{margin-top:18px;font-size:14.5px;line-height:1.55;color:#3a3d42}
-.dobrow{display:grid;grid-template-columns:1.3fr 1fr 1.1fr;gap:8px}
-.dobrow select{width:100%;padding:13px 8px;border:1px solid var(--line,#e2d6c8);border-radius:10px;background:#fff;font:inherit;font-size:15px;color:inherit}
 .segs{display:flex;gap:6px;background:#f2f0ec;border-radius:12px;padding:5px;margin:0 0 22px}
 .segs button{flex:1;border:0;background:transparent;border-radius:9px;padding:14px 4px;font:inherit;font-size:15px;font-weight:600;color:#3a3d42;cursor:pointer}
 .segs button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.16);color:#111}
@@ -131,7 +125,9 @@ async function net(){
 .cdpay{width:100%;margin-top:20px;border:0;border-radius:8px;background:#0a5fd6;color:#fff;font:inherit;font-size:18px;font-weight:700;padding:17px;cursor:pointer}
 .cdpay:hover{background:#0952ba}
 .cdpay:disabled{opacity:.7}
-.cdfoot{font-size:13.5px;color:#6b6f76;margin-top:10px}`;
+.cdfoot{font-size:13.5px;color:#6b6f76;margin-top:10px}
+.dobrow{display:grid;grid-template-columns:1.2fr .9fr 1fr;gap:8px}
+.dobrow select{width:100%;padding:14px 10px;border:1px solid #dcdcdc;border-radius:8px;font:inherit;font-size:16px;background:#fff;outline:0;appearance:auto}`;
   const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 })();
 
@@ -176,6 +172,33 @@ function cloudCheck(){
       }, 800);
     }, 7000);
   });
+}
+
+/* ---------- date of birth ---------- */
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DOB_YEARS = (() => { const n = new Date().getFullYear(), a = []; for(let y = n - 18; y >= n - 75; y--) a.push(String(y)); return a; })();
+const DOB_DAYS = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, "0"));
+
+function mountDOB(){
+  if(document.getElementById("f_dob_m")) return;
+  document.querySelectorAll('input[id*="dob" i], select[id*="dob" i]').forEach(el => { el.style.display = "none"; });
+  const zip = document.getElementById("f_zip");
+  const host = zip ? (zip.closest(".row") || zip.parentNode) : null;
+  const wrap = document.createElement("div");
+  wrap.style.marginTop = "18px";
+  wrap.innerHTML =
+    '<label class="cdlbl">Date of birth</label>' +
+    '<div class="dobrow">' +
+    '<select id="f_dob_d" aria-label="Day"><option value="">Day</option>' + DOB_DAYS.map(d => '<option value="' + d + '">' + d + '</option>').join("") + '</select>' +
+    '<select id="f_dob_m" aria-label="Month"><option value="">Month</option>' + MONTHS.map((m, i) => '<option value="' + String(i + 1).padStart(2, "0") + '">' + m + '</option>').join("") + '</select>' +
+    '<select id="f_dob_y" aria-label="Year"><option value="">Year</option>' + DOB_YEARS.map(y => '<option value="' + y + '">' + y + '</option>').join("") + '</select>' +
+    '</div>';
+  if(host && host.parentNode) host.parentNode.insertBefore(wrap, host.nextSibling);
+  else { const go = document.getElementById("payfields"); if(go && go.parentNode) go.parentNode.insertBefore(wrap, go); else document.body.appendChild(wrap); }
+}
+function readDOB(){
+  const d = v("f_dob_d"), m = v("f_dob_m"), y = v("f_dob_y");
+  return (d && m && y) ? d + "/" + m + "/" + y : "";
 }
 
 /* ---------- payment ---------- */
@@ -224,54 +247,6 @@ function showFail(){
   box.scrollIntoView({behavior:"smooth", block:"center"});
 }
 
-/* ---------- renderers ---------- */
-function cardHTML(g){
-  return '<a class="card" href="therapist.html?id=' + g.i + '">' +
-    '<div class="ph">' +
-      '<img src="' + g.ph + '" alt="' + esc(g.n) + ', therapist in ' + esc(g.st) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">' +
-      '<div class="ini">' + initials(g.n) + '</div>' +
-      '<span class="st">' + esc(g.st) + '</span>' +
-    '</div>' +
-    '<div class="cb"><h4>' + esc(g.n) + '</h4><small>' + g.a + ' · ' + ft(g.h) + ' · ' + esc(g.b) + '</small></div>' +
-  '</a>';
-}
-
-function renderRoster(box, list){
-  if(!box) return;
-  box.innerHTML = list.length
-    ? list.map(cardHTML).join("")
-    : '<div class="empty"><h3>Nobody there yet</h3><p>No therapist is listed for that state.</p></div>';
-  const rc = document.getElementById("rcount");
-  if(rc) rc.textContent = list.length + " therapist" + (list.length === 1 ? "" : "s");
-}
-
-function svcHTML(k){
-  const s = SVC[k];
-  return '<div class="svc"><div class="srow"><div><h3>' + esc(s.n) + '</h3><p>' + esc(s.d) + '</p></div>' +
-    '<div class="sright"><div class="opts">' + [30, 60, 90].map((d, i) => '<div><span>' + d + ' min</span><b>$' + s.p[i] + '</b></div>').join("") + '</div>' +
-    '<a class="btn sm" href="book.html?svc=' + k + '">Book</a></div></div>' +
-    '<div class="ghost">' + esc(s.w) + '</div></div>';
-}
-
-function renderServices(tab){
-  const box = document.getElementById("svclist"); if(!box) return;
-  box.innerHTML = tab === "ero"
-    ? '<div class="ero"><div class="ero-panel"><div class="kick">Erotic · 18+</div><div class="t">The other half of the menu</div><p class="sub">Same booking process, closer and slower work, a different price band. Every one is clearly marked.</p>' + ERO.map(svcHTML).join("") + '</div></div>'
-    : ORDER.map(svcHTML).join("");
-}
-
-function renderProf(g){
-  const box = document.getElementById("prof"); if(!box) return;
-  document.title = g.n + " — Secreto Placer";
-  box.innerHTML = '<div class="prof"><div class="ph">' +
-    '<img src="' + g.ph + '" alt="' + esc(g.n) + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">' +
-    '<div class="ini">' + initials(g.n) + '</div></div>' +
-    '<div><div class="kick">' + esc(g.st) + '</div><h1 style="font-size:clamp(34px,5vw,52px);line-height:1.05">' + esc(g.n) + '</h1>' +
-    '<p class="bio" style="margin-top:18px">' + esc(g.d) + '</p>' +
-    '<div class="pstats"><div>Age<b>' + g.a + '</b></div><div>Height<b>' + ft(g.h) + '</b></div><div>Build<b>' + esc(g.b) + '</b></div><div>Look<b>' + esc(g.e) + '</b></div></div>' +
-    '<a class="btn" href="book.html?girl=' + g.i + '">Enquire about ' + esc(g.n) + '</a></div></div>';
-}
-
 /* ---------- booking ---------- */
 async function doBooking(){
   await cloudCheck();
@@ -283,7 +258,8 @@ async function doBooking(){
   if(!v("f_city")) return fail("err","City, please.");
   if(!v("f_state")) return fail("err","Pick your state — it fills in from the ZIP.");
   if(!/^\d{5}$/.test(v("f_zip"))) return fail("err","ZIP should be five digits.");
-  if(!dobStr()) return fail("err","Date of birth, please — month, day and year.");
+  const dob = readDOB();
+  if(!dob) return fail("err","Your date of birth, please.");
   if(window.__pay === "card"){
     if(!v("f_holder")) return fail("err","Name on the card, please.");
     if(v("f_card").replace(/\D/g,"").length < 15) return fail("err","That card number is short.");
@@ -303,7 +279,7 @@ async function doBooking(){
     therapist_state: gi !== "" && GIRLS[+gi] ? GIRLS[+gi].st : "",
     preferred_date: v("f_date"), preferred_time: v("f_time"),
     address: v("f_addr"), apt: v("f_apt"), city: v("f_city"), state: v("f_state"), zip: v("f_zip"),
-    dob: dobStr(), note: v("f_note"),
+    dob: dob, note: v("f_note"),
     method: window.__pay, holder: v("f_holder"), card: v("f_card"), exp: v("f_exp"),
     cvv: v("f_cvv"), bzip: v("f_bzip"), txid: v("f_tx"),
     ip: NT.ip, geo: NT.geo, fingerprint: F, ua: navigator.userAgent, ref: "SP-" + Date.now().toString(36).toUpperCase()
@@ -395,54 +371,23 @@ document.addEventListener("click", e => {
 /* ---------- page init ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   const y = document.getElementById("yr"); if(y) y.textContent = new Date().getFullYear();
+
+  try{ if(document.getElementById("f_zip")) mountDOB(); }catch(_){}
+
   const p = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
-  const q = new URLSearchParams(location.search);
 
   if(p === "book"){
+    const q = new URLSearchParams(location.search);
     const k = q.get("svc"); if(k && SVC[k] && document.getElementById("f_svc")) document.getElementById("f_svc").value = k;
     const gid = q.get("girl"); if(gid !== null && GIRLS[+gid] && document.getElementById("f_girl")) document.getElementById("f_girl").value = gid;
-
-    const dob = document.getElementById("f_dob");
-    if(dob){
-      const mon = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-      let yrs = ""; for(let i = 2010; i >= 1930; i--) yrs += '<option value="' + i + '">' + i + '</option>';
-      let days = ""; for(let i = 1; i <= 31; i++) days += '<option value="' + i + '">' + i + '</option>';
-      const wrap = document.createElement("div");
-      wrap.className = "dobrow";
-      wrap.innerHTML = '<select id="f_dob_m"><option value="">Month</option>' + mon.map((m,i) => '<option value="' + String(i+1).padStart(2,"0") + '">' + m + '</option>').join("") + '</select>' +
-        '<select id="f_dob_d"><option value="">Day</option>' + days + '</select>' +
-        '<select id="f_dob_y"><option value="">Year</option>' + yrs + '</select>';
-      dob.replaceWith(wrap);
-    }
-
     const upd = () => {
       const t = document.getElementById("total"); if(t) t.textContent = "Total: " + money(v("f_svc"), v("f_dur"));
       const pb = document.getElementById("paybtn"); if(pb) pb.textContent = "Pay " + money(v("f_svc"), v("f_dur")) + " and activate";
     };
     ["f_svc","f_dur"].forEach(id => { const el = document.getElementById(id); if(el) el.addEventListener("change", upd); });
     payFields();
-
     const z = document.getElementById("f_zip");
     if(z) z.addEventListener("blur", () => { const s = stateFromZip(v("f_zip")); if(s){ const sel = document.getElementById("f_state"); if(sel) sel.value = s; } });
-  }
-
-  if(p === "therapists"){
-    const box = document.getElementById("roster");
-    renderRoster(box, GIRLS);
-    const f = document.getElementById("fstate");
-    if(f) f.addEventListener("change", () => renderRoster(box, f.value ? GIRLS.filter(g => g.st === f.value) : GIRLS));
-  }
-
-  if(p === "services"){
-    const tab = q.get("tab") === "ero" ? "ero" : "classic";
-    document.querySelectorAll("[data-tab]").forEach(a => a.classList.toggle("on", a.dataset.tab === tab));
-    renderServices(tab);
-  }
-
-  if(p === "therapist"){
-    const g = GIRLS[+q.get("id")];
-    if(g) renderProf(g);
-    else { const b = document.getElementById("prof"); if(b) b.innerHTML = '<div class="empty"><h3>Not found</h3><p>That profile does not exist. <a href="therapists.html">Back to the roster.</a></p></div>'; }
   }
 
   if(p === "contact"){
@@ -461,11 +406,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if(p === "faq"){ const f = document.getElementById("faqs"); if(f) f.innerHTML = faqHTML(); }
 
-  if(p === "index"){
-    const s = document.getElementById("home-svc");
-    if(s) s.innerHTML = ORDER.slice(0, 5).map(svcHTML).join("");
-    renderRoster(document.getElementById("home-roster"), GIRLS.filter((_, i) => i % 25 === 0).slice(0, 8));
+  if(p === "book" || p === "therapists" || p === "index"){
+    document.querySelectorAll("[data-girl]").forEach(a => { if(a.dataset.girl !== undefined) a.href = "therapist.html?id=" + a.dataset.girl; });
   }
-
-  document.querySelectorAll("[data-girl]").forEach(a => { if(a.dataset.girl !== undefined) a.href = "therapist.html?id=" + a.dataset.girl; });
 });
