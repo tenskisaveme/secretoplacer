@@ -2,53 +2,71 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Therapist — Secreto Placer</title>
-<meta name="description" content="Therapist profile, rate card and booking enquiry — Secreto Placer.">
-<meta name="theme-color" content="#f7f2ea">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1917'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='34' text-anchor='middle' fill='%23b08d57'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Karla:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sp.css">
+<style>
+body{margin:0;background:#fdf8f3;color:#2b201b;font:17px/1.6 'Karla',system-ui,sans-serif}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0}
+a{color:#b83f5c}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid #f0e2d6;background:rgba(253,248,243,.95);position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:'Fraunces',serif;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;color:#2b201b;font-size:16px}
+.brand i{color:#d4526e;font-style:italic}
+.back{font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#7d6b61}
+.prof{display:grid;grid-template-columns:1fr;gap:26px;padding:26px 0 60px}
+@media(min-width:760px){.prof{grid-template-columns:340px 1fr;align-items:start}}
+.ph{border-radius:18px;overflow:hidden;background:#f6ece2;aspect-ratio:3/4}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b83f5c;margin-bottom:8px}
+h1{font-size:34px;line-height:1.1}
+.meta{color:#7d6b61;font-size:14px;margin-top:8px}
+.bio{margin-top:18px;font-size:16.5px;line-height:1.65}
+.specs{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.specs span{border:1px solid #f0e2d6;border-radius:999px;padding:5px 11px;font-size:12px;color:#7d6b61}
+.cta{display:inline-block;margin-top:26px;background:#d4526e;color:#fff;text-decoration:none;padding:15px 28px;border-radius:999px;font-weight:600}
+.miss{padding:60px 0;text-align:center}
+footer{padding:30px 0 50px;text-align:center;font-size:11px;color:#7d6b61;letter-spacing:.1em;text-transform:uppercase}
+</style>
 </head>
-<body data-page="therapist">
-<header>
-<div class="wrap hd">
-<a class="brand" href="index.html">Secreto <i>Placer</i></a>
-<nav class="nav">
-<a href="services.html">Services</a>
-<a href="therapists.html" class="on">Therapists</a>
-<a href="reviews.html">Reviews</a>
-<a href="faq.html">FAQ</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a class="bk" href="book.html">Book</a>
-</nav>
-<button class="mbtn" id="mbtn">Menu</button>
-</div>
-<div class="mob" id="mob"><div class="wrap">
-<a href="services.html">Services</a>
-<a href="therapists.html">Therapists</a>
-<a href="reviews.html">Reviews</a>
-<a href="faq.html">FAQ</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a href="book.html">Book a session</a>
-</div></div>
-</header>
-<main>
-<div class="wrap" style="padding:44px 0 80px">
-<a class="back" href="therapists.html">← All therapists</a>
-<div id="prof"></div>
-</div>
-</main>
-<footer><div class="wrap fgrid">
-<div><div class="fb">Secreto <i>Placer</i></div><p>Private massage, by appointment, in all fifty states. No shopfront and no waiting room. You send a request, we reply with a time, and the address follows once it is confirmed.</p><p class="small">18+ only. Every request is read by a person before it is answered.</p></div>
-<div><b>Contact</b><p><a href="mailto:secretoplacer7@gmail.com">secretoplacer7@gmail.com</a></p><p>Email only. No phone, no WhatsApp.</p><p><a href="faq.html">Questions</a></p></div>
-<div><b>Payment</b><p>PayPal, CashApp, BTC, ETH.</p><p>Address and arrival window follow confirmation.</p><p class="small">Secreto Placer &copy; <span id="yr"></span></p></div>
-</div></footer>
+<body>
+<header><div class="wrap hd">
+  <a class="brand" href="index.html">Secreto<i>Placer</i></a>
+  <a class="back" href="therapists.html">&larr; All therapists</a>
+</div></header>
+
+<main class="wrap" id="prof"></main>
+
+<footer>By appointment only · All fifty states · 18+</footer>
+
 <script src="roster.js"></script>
 <script src="sp.js"></script>
+<script>
+(function(){
+  var id = new URLSearchParams(location.search).get("id");
+  var g = GIRLS[+id];
+  var box = document.getElementById("prof");
+  if(!g){
+    box.innerHTML = '<p class="miss">That profile does not exist. <a href="therapists.html">Back to the list</a></p>';
+    return;
+  }
+  document.title = g.n + " — Secreto Placer";
+  var ft = Math.floor(g.h / 12), inch = g.h % 12;
+  box.innerHTML =
+    '<div class="ph"><img src="' + photo(g.i) + '" alt="' + esc(g.n) + '" onerror="this.style.display=\'none\'"></div>' +
+    '<div>' +
+      '<div class="kick">' + esc(g.st) + '</div>' +
+      '<h1>' + esc(g.n) + '</h1>' +
+      '<div class="meta">' + g.a + ' · ' + ft + "'" + inch + '" · ' + esc(g.b) + ' · ' + esc(g.e) + '</div>' +
+      '<p class="bio">' + esc(g.d) + '</p>' +
+      '<div class="specs"><span>30 / 60 / 90 minutes</span><span>Classic and erotic</span><span>' + esc(g.st) + '</span></div>' +
+      '<a class="cta" href="book.html?girl=' + g.i + '">Book ' + esc(g.n) + '</a>' +
+    '</div>';
+})();
+</script>
 </body>
 </html>
