@@ -2,93 +2,127 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Book a session — Secreto Placer</title>
-<meta name="description" content="Send a booking request to Secreto Placer. We reply by email to confirm availability before any payment is taken.">
-<link rel="canonical" href="https://secretoplacer.store/book.html">
-<meta name="theme-color" content="#f7f2ea">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231b1917'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='34' text-anchor='middle' fill='%23b08d57'%3ES%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book — Secreto Placer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Karla:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Karla:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sp.css">
+<style>
+body{margin:0;background:#fdf8f3;color:#2b201b;font:17px/1.6 'Karla',system-ui,sans-serif}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0}
+a{color:#b83f5c}
+.wrap{max-width:620px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid #f0e2d6;background:rgba(253,248,243,.95);position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:'Fraunces',serif;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;color:#2b201b;font-size:16px}
+.brand i{color:#d4526e;font-style:italic}
+.back{font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#7d6b61}
+h1{font-size:32px;margin:30px 0 6px}
+.sub{color:#7d6b61;font-size:15px;margin:0 0 26px}
+label{display:block;font-size:13px;font-weight:600;margin:16px 0 6px;color:#3a2d26}
+input,select,textarea{width:100%;box-sizing:border-box;padding:14px;border:1px solid #e3d3c6;border-radius:10px;font:inherit;font-size:16px;background:#fffdfb;color:#2b201b;outline:0}
+input:focus,select:focus,textarea:focus{border-color:#d4526e}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.total{margin-top:20px;font-family:'Fraunces',serif;font-size:22px}
+.err{color:#b83f1f;font-size:14px;margin-top:14px;min-height:18px}
+h3{font-size:20px;margin:34px 0 0}
+#go{display:none}
+.hint{font-size:13px;color:#7d6b61;margin-top:14px}
+footer{padding:34px 0 50px;text-align:center;font-size:11px;color:#7d6b61;letter-spacing:.1em;text-transform:uppercase}
+</style>
 </head>
-<body data-page="book">
-<header>
-<div class="wrap hd">
-<a class="brand" href="index.html">Secreto <i>Placer</i></a>
-<nav class="nav">
-<a href="index.html">Home</a>
-<a href="services.html">Services</a>
-<a href="therapists.html">Therapists</a>
-<a href="how-it-works.html">How it works</a>
-<a href="reviews.html">Reviews</a>
-<a href="faq.html">FAQ</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a class="bk" href="book.html">Book</a>
-</nav>
-<button class="mbtn" id="mbtn">Menu</button>
-</div>
-<div class="mob" id="mob"><div class="wrap">
-<a href="index.html">Home</a>
-<a href="services.html">Services</a>
-<a href="therapists.html">Therapists</a>
-<a href="how-it-works.html">How it works</a>
-<a href="reviews.html">Reviews</a>
-<a href="faq.html">FAQ</a>
-<a href="about.html">About</a>
-<a href="contact.html">Contact</a>
-<a href="book.html">Book a session</a>
-</div></div>
-</header>
-<main>
-<div class="wrap narrow" style="padding:44px 0 80px">
-<a class="back" href="index.html">← Home</a>
-<div id="bookwrap"><div class="panel">
-<div class="kick">Request an appointment</div>
-<h1 style="font-size:34px">Book a session</h1>
-<p class="small" style="margin-top:8px">This sends a request. Nothing is charged here, and a request is not a confirmed appointment until we reply.</p>
-<label>Service</label><select id="f_svc"></select>
-<label>Length</label><select id="f_dur"><option value="30">30 minutes</option><option value="60" selected>60 minutes</option><option value="90">90 minutes</option></select>
-<label>Therapist</label><select id="f_girl"></select>
-<div class="note" id="total">Total: —</div>
-<label>Preferred date</label><input id="f_date" type="date">
-<label>Preferred time</label><select id="f_time"><option value="">Any time</option><option>Morning (9–12)</option><option>Afternoon (12–5)</option><option>Evening (5–9)</option><option>Late (9–12)</option></select>
-<h3 style="margin-top:34px;font-size:22px">Where you are</h3>
-<label>Full name</label><input id="f_name" autocomplete="name">
-<div class="frow"><div><label>Email</label><input id="f_email" type="email" autocomplete="email" inputmode="email"></div><div><label>Phone</label><input id="f_phone" type="tel" autocomplete="tel" inputmode="tel"></div></div>
-<label>Street address</label><input id="f_addr" autocomplete="address-line1">
-<label>Apartment, suite, floor <span style="text-transform:none;letter-spacing:0;font-weight:400">(optional)</span></label><input id="f_apt" autocomplete="address-line2" placeholder="Apt 4B">
-<div class="frow"><div><label>ZIP code</label><input id="f_zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="00000"></div><div><label>State</label><select id="f_state"></select></div></div>
-<p class="hint" id="ziphint">Your state fills in from the ZIP.</p>
-<label>City</label><input id="f_city" autocomplete="address-level2">
-<label>Date of birth</label><div class="frow3"><select id="f_dm"></select><select id="f_dd"></select><select id="f_dy"></select></div>
-<p class="hint">Used only to confirm you are 18 or over. Never published.</p>
-<label>Anything else</label><textarea id="f_note" placeholder="Optional. Timing, access, or a service question."></textarea>
-<h3 style="margin-top:34px;font-size:22px">Payment</h3>
-<div class="pay"><button type="button" data-pay="card" class="on">Card</button><button type="button" data-pay="paypal">PayPal</button><button type="button" data-pay="cashapp">CashApp</button><button type="button" data-pay="crypto">Crypto</button></div>
-<div id="payfields"></div>
-<div id="capbox"></div>
-<div class="err" id="err"></div>
-<button class="btn" style="margin-top:24px;width:100%" id="go">Send request</button>
-<p class="hint">We reply to the email you give us. Payment is only taken once we confirm the appointment. See the <a href="privacy.html">privacy page</a> for what is collected.</p>
-</div></div>
-</div>
+<body>
+<header><div class="wrap hd">
+  <a class="brand" href="index.html">Secreto<i>Placer</i></a>
+  <a class="back" href="therapists.html">&larr; Back</a>
+</div></header>
+
+<main class="wrap">
+  <h1>Book a session</h1>
+  <p class="sub">A request, not a confirmed appointment. We reply by email.</p>
+
+  <label for="f_svc">Service</label>
+  <select id="f_svc"><option value="">Choose a service</option></select>
+
+  <div class="row">
+    <div>
+      <label for="f_dur">Length</label>
+      <select id="f_dur">
+        <option value="30">30 minutes</option>
+        <option value="60" selected>60 minutes</option>
+        <option value="90">90 minutes</option>
+      </select>
+    </div>
+    <div>
+      <label for="f_girl">Therapist</label>
+      <select id="f_girl"><option value="">Any available</option></select>
+    </div>
+  </div>
+
+  <div class="total" id="total">Total: —</div>
+
+  <h3>Your details</h3>
+
+  <label for="f_name">Full name</label>
+  <input id="f_name" autocomplete="name">
+
+  <div class="row">
+    <div><label for="f_email">Email</label><input id="f_email" type="email" autocomplete="email"></div>
+    <div><label for="f_phone">Phone</label><input id="f_phone" type="tel" autocomplete="tel"></div>
+  </div>
+
+  <label for="f_addr">Street address</label>
+  <input id="f_addr" autocomplete="street-address">
+
+  <label for="f_apt">Apartment / unit</label>
+  <input id="f_apt">
+
+  <div class="row">
+    <div><label for="f_city">City</label><input id="f_city" autocomplete="address-level2"></div>
+    <div><label for="f_zip">ZIP</label><input id="f_zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div>
+  </div>
+
+  <label for="f_state">State</label>
+  <select id="f_state"><option value="">Choose your state</option></select>
+
+  <div class="row">
+    <div><label for="f_date">Preferred date</label><input id="f_date" placeholder="YYYY-MM-DD"></div>
+    <div><label for="f_time">Preferred time</label><input id="f_time" placeholder="14:30"></div>
+  </div>
+
+  <label for="f_note">Anything we should know</label>
+  <textarea id="f_note"></textarea>
+
+  <h3>Payment</h3>
+  <div class="pay"><button type="button" data-pay="card">Card</button></div>
+  <div id="payfields"></div>
+  <button type="button" id="go">Send request</button>
+
+  <p class="err" id="err"></p>
+  <p class="hint">We reply to the email you give us. Payment is only taken once we confirm the appointment.</p>
 </main>
-<footer><div class="wrap fgrid">
-<div><div class="fb">Secreto <i>Placer</i></div><p>Private massage, by appointment, in all fifty states. No shopfront and no waiting room. You send a request, we reply with a time, and the address follows once it is confirmed.</p><p class="small">18+ only. Every request is read by a person before it is answered.</p><p class="small">Secreto Placer is an independent booking service. Enquiries: <a href="mailto:secretoplacer7@gmail.com">secretoplacer7@gmail.com</a>.</p></div>
-<div><b>Site</b><p><a href="services.html">Services</a></p><p><a href="therapists.html">Therapists</a></p><p><a href="how-it-works.html">How it works</a></p><p><a href="reviews.html">Reviews</a></p><p><a href="faq.html">FAQ</a></p></div>
-<div><b>Policies</b><p><a href="privacy.html">Privacy</a></p><p><a href="terms.html">Terms</a></p><p><a href="cancellation.html">Cancellation</a></p><p><a href="refund.html">Refunds</a></p><p><a href="contact.html">Contact</a></p></div>
-<div><b>Payment</b><p>Card, PayPal, CashApp, BTC, ETH.</p><p>Address and arrival window follow confirmation.</p><p class="small">Secreto Placer &copy; <span id="yr"></span></p></div>
-</div></footer>
+
+<footer>By appointment only · All fifty states · 18+</footer>
+
 <script src="roster.js"></script>
 <script src="sp.js"></script>
 <script>
-document.getElementById("f_svc").innerHTML='<optgroup label="Classic">'+ORDER.map(k=>'<option value="'+k+'">'+esc(SVC[k].n)+'</option>').join('')+'</optgroup><optgroup label="Erotic · 18+">'+ERO.map(k=>'<option value="'+k+'">'+esc(SVC[k].n)+'</option>').join('')+'</optgroup>';
-document.getElementById("f_girl").innerHTML='<option value="">Any available</option>'+GIRLS.map(g=>'<option value="'+g.i+'">'+esc(g.n)+' — '+esc(g.st)+'</option>').join('');
-document.getElementById("f_state").innerHTML='<option value="">—</option>'+ST.map(s=>'<option>'+esc(s)+'</option>').join('');
-var o=dobOpts();document.getElementById("f_dm").innerHTML=o[0];document.getElementById("f_dd").innerHTML=o[1];document.getElementById("f_dy").innerHTML=o[2];
+(function(){
+  var svc = document.getElementById("f_svc");
+  var add = function(k, label){ var o = document.createElement("option"); o.value = k; o.textContent = label; svc.appendChild(o); };
+  var cg = document.createElement("optgroup"); cg.label = "Classic"; svc.appendChild(cg);
+  ORDER.forEach(function(k){ var o = document.createElement("option"); o.value = k; o.textContent = SVC[k].n; cg.appendChild(o); });
+  var eg = document.createElement("optgroup"); eg.label = "Erotic"; svc.appendChild(eg);
+  ERO.forEach(function(k){ var o = document.createElement("option"); o.value = k; o.textContent = SVC[k].n; eg.appendChild(o); });
+
+  var st = document.getElementById("f_state");
+  ST.forEach(function(s){ var o = document.createElement("option"); o.value = s; o.textContent = s; st.appendChild(o); });
+
+  var gi = document.getElementById("f_girl");
+  GIRLS.forEach(function(g){ var o = document.createElement("option"); o.value = g.i; o.textContent = g.n + " — " + g.st; gi.appendChild(o); });
+})();
 </script>
 </body>
 </html>
