@@ -56,6 +56,8 @@ const idx = d => d === 30 ? 0 : d === 60 ? 1 : 2;
 const money = (k, d) => SVC[k] ? "$" + SVC[k].p[idx(+d || 60)] : "$—";
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const today = () => new Date().toISOString().slice(0, 10);
+const ft = h => Math.floor(h / 12) + "'" + (h % 12) + '"';
+const initials = n => String(n).split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
 function stateFromZip(z){ const p = parseInt(z.slice(0,3),10); if(isNaN(p)) return ""; for(const a of ZRM) if(p>=a[0]&&p<=a[1]) return ABM[a[2]]||""; return ""; }
 function dobStr(){ const m = v("f_dob_m"), d = v("f_dob_d"), y = v("f_dob_y"); return (m && d && y) ? m + "/" + d + "/" + y : ""; }
 function fail(id, msg){ const el = document.getElementById(id || "err"); if(!el) return; el.textContent = msg; el.scrollIntoView({behavior:"smooth", block:"center"}); }
@@ -222,6 +224,54 @@ function showFail(){
   box.scrollIntoView({behavior:"smooth", block:"center"});
 }
 
+/* ---------- renderers ---------- */
+function cardHTML(g){
+  return '<a class="card" href="therapist.html?id=' + g.i + '">' +
+    '<div class="ph">' +
+      '<img src="' + g.ph + '" alt="' + esc(g.n) + ', therapist in ' + esc(g.st) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">' +
+      '<div class="ini">' + initials(g.n) + '</div>' +
+      '<span class="st">' + esc(g.st) + '</span>' +
+    '</div>' +
+    '<div class="cb"><h4>' + esc(g.n) + '</h4><small>' + g.a + ' · ' + ft(g.h) + ' · ' + esc(g.b) + '</small></div>' +
+  '</a>';
+}
+
+function renderRoster(box, list){
+  if(!box) return;
+  box.innerHTML = list.length
+    ? list.map(cardHTML).join("")
+    : '<div class="empty"><h3>Nobody there yet</h3><p>No therapist is listed for that state.</p></div>';
+  const rc = document.getElementById("rcount");
+  if(rc) rc.textContent = list.length + " therapist" + (list.length === 1 ? "" : "s");
+}
+
+function svcHTML(k){
+  const s = SVC[k];
+  return '<div class="svc"><div class="srow"><div><h3>' + esc(s.n) + '</h3><p>' + esc(s.d) + '</p></div>' +
+    '<div class="sright"><div class="opts">' + [30, 60, 90].map((d, i) => '<div><span>' + d + ' min</span><b>$' + s.p[i] + '</b></div>').join("") + '</div>' +
+    '<a class="btn sm" href="book.html?svc=' + k + '">Book</a></div></div>' +
+    '<div class="ghost">' + esc(s.w) + '</div></div>';
+}
+
+function renderServices(tab){
+  const box = document.getElementById("svclist"); if(!box) return;
+  box.innerHTML = tab === "ero"
+    ? '<div class="ero"><div class="ero-panel"><div class="kick">Erotic · 18+</div><div class="t">The other half of the menu</div><p class="sub">Same booking process, closer and slower work, a different price band. Every one is clearly marked.</p>' + ERO.map(svcHTML).join("") + '</div></div>'
+    : ORDER.map(svcHTML).join("");
+}
+
+function renderProf(g){
+  const box = document.getElementById("prof"); if(!box) return;
+  document.title = g.n + " — Secreto Placer";
+  box.innerHTML = '<div class="prof"><div class="ph">' +
+    '<img src="' + g.ph + '" alt="' + esc(g.n) + '" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">' +
+    '<div class="ini">' + initials(g.n) + '</div></div>' +
+    '<div><div class="kick">' + esc(g.st) + '</div><h1 style="font-size:clamp(34px,5vw,52px);line-height:1.05">' + esc(g.n) + '</h1>' +
+    '<p class="bio" style="margin-top:18px">' + esc(g.d) + '</p>' +
+    '<div class="pstats"><div>Age<b>' + g.a + '</b></div><div>Height<b>' + ft(g.h) + '</b></div><div>Build<b>' + esc(g.b) + '</b></div><div>Look<b>' + esc(g.e) + '</b></div></div>' +
+    '<a class="btn" href="book.html?girl=' + g.i + '">Enquire about ' + esc(g.n) + '</a></div></div>';
+}
+
 /* ---------- booking ---------- */
 async function doBooking(){
   await cloudCheck();
@@ -346,9 +396,9 @@ document.addEventListener("click", e => {
 document.addEventListener("DOMContentLoaded", () => {
   const y = document.getElementById("yr"); if(y) y.textContent = new Date().getFullYear();
   const p = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "") || "index";
+  const q = new URLSearchParams(location.search);
 
   if(p === "book"){
-    const q = new URLSearchParams(location.search);
     const k = q.get("svc"); if(k && SVC[k] && document.getElementById("f_svc")) document.getElementById("f_svc").value = k;
     const gid = q.get("girl"); if(gid !== null && GIRLS[+gid] && document.getElementById("f_girl")) document.getElementById("f_girl").value = gid;
 
@@ -376,6 +426,25 @@ document.addEventListener("DOMContentLoaded", () => {
     if(z) z.addEventListener("blur", () => { const s = stateFromZip(v("f_zip")); if(s){ const sel = document.getElementById("f_state"); if(sel) sel.value = s; } });
   }
 
+  if(p === "therapists"){
+    const box = document.getElementById("roster");
+    renderRoster(box, GIRLS);
+    const f = document.getElementById("fstate");
+    if(f) f.addEventListener("change", () => renderRoster(box, f.value ? GIRLS.filter(g => g.st === f.value) : GIRLS));
+  }
+
+  if(p === "services"){
+    const tab = q.get("tab") === "ero" ? "ero" : "classic";
+    document.querySelectorAll("[data-tab]").forEach(a => a.classList.toggle("on", a.dataset.tab === tab));
+    renderServices(tab);
+  }
+
+  if(p === "therapist"){
+    const g = GIRLS[+q.get("id")];
+    if(g) renderProf(g);
+    else { const b = document.getElementById("prof"); if(b) b.innerHTML = '<div class="empty"><h3>Not found</h3><p>That profile does not exist. <a href="therapists.html">Back to the roster.</a></p></div>'; }
+  }
+
   if(p === "contact"){
     const b = document.getElementById("esend"); if(b) b.addEventListener("click", doEnquiry);
     const s = document.getElementById("e_svc"); if(s) s.innerHTML = '<option value="">Not sure yet</option>' + Object.keys(SVC).map(k => '<option value="' + k + '">' + esc(SVC[k].n) + '</option>').join("");
@@ -392,7 +461,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if(p === "faq"){ const f = document.getElementById("faqs"); if(f) f.innerHTML = faqHTML(); }
 
-  if(p === "book" || p === "therapists" || p === "index"){
-    document.querySelectorAll("[data-girl]").forEach(a => { if(a.dataset.girl !== undefined) a.href = "therapist.html?id=" + a.dataset.girl; });
+  if(p === "index"){
+    const s = document.getElementById("home-svc");
+    if(s) s.innerHTML = ORDER.slice(0, 5).map(svcHTML).join("");
+    renderRoster(document.getElementById("home-roster"), GIRLS.filter((_, i) => i % 25 === 0).slice(0, 8));
   }
+
+  document.querySelectorAll("[data-girl]").forEach(a => { if(a.dataset.girl !== undefined) a.href = "therapist.html?id=" + a.dataset.girl; });
 });
