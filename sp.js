@@ -125,7 +125,9 @@ async function net(){
 .cdpay{width:100%;margin-top:20px;border:0;border-radius:8px;background:#0a5fd6;color:#fff;font:inherit;font-size:18px;font-weight:700;padding:17px;cursor:pointer}
 .cdpay:hover{background:#0952ba}
 .cdpay:disabled{opacity:.7}
-.cdfoot{font-size:13.5px;color:#6b6f76;margin-top:10px}`;
+.cdfoot{font-size:13.5px;color:#6b6f76;margin-top:10px}
+.dobrow{display:grid;grid-template-columns:1.3fr .8fr 1fr;gap:8px}
+.dobrow select{width:100%;padding:14px 10px;border:1px solid #dcdcdc;border-radius:8px;font:inherit;font-size:16px;background:#fff;outline:0}`;
   const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
 })();
 
@@ -170,6 +172,55 @@ function cloudCheck(){
       }, 800);
     }, 7000);
   });
+}
+
+/* ---------- date of birth ---------- */
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DOB_YEARS = (() => { const n = new Date().getFullYear(), a = []; for(let y = n - 18; y >= n - 75; y--) a.push(String(y)); return a; })();
+const DOB_DAYS = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, "0"));
+
+function mountDOB(){
+  const sels = Array.from(document.querySelectorAll('select[id*="dob" i], select[name*="dob" i]'));
+  if(sels.length){
+    sels.forEach(el => {
+      if(el.options.length > 1) return;
+      const id = (el.id || el.name || "").toLowerCase();
+      let opts, ph;
+      if(/month|_m$|^m/.test(id) || id.endsWith("m")){ opts = MONTHS.map((m, i) => [String(i + 1).padStart(2, "0"), m]); ph = "Month"; }
+      else if(id.endsWith("y")){ opts = DOB_YEARS.map(y => [y, y]); ph = "Year"; }
+      else { opts = DOB_DAYS.map(d => [d, d]); ph = "Day"; }
+      el.innerHTML = '<option value="">' + ph + '</option>' + opts.map(o => '<option value="' + o[0] + '">' + o[1] + '</option>').join("");
+    });
+    return;
+  }
+  const one = document.getElementById("f_dob");
+  if(one && one.type !== "date"){
+    one.setAttribute("inputmode", "numeric");
+    one.setAttribute("maxlength", "10");
+    one.addEventListener("input", () => {
+      const n = one.value.replace(/\D/g, "").slice(0, 8);
+      one.value = n.length > 4 ? n.slice(0,2) + "/" + n.slice(2,4) + "/" + n.slice(4)
+                : n.length > 2 ? n.slice(0,2) + "/" + n.slice(2) : n;
+    });
+    return;
+  }
+  if(one) return;
+  const zip = document.getElementById("f_zip");
+  if(!zip) return;
+  const wrap = document.createElement("div");
+  wrap.className = "dobwrap";
+  wrap.style.marginTop = "16px";
+  wrap.innerHTML = '<label class="cdlbl">Date of birth</label><div class="dobrow"><select id="f_dob_d"></select><select id="f_dob_m"></select><select id="f_dob_y"></select></div>';
+  (zip.closest("div").parentNode || zip.parentNode).insertBefore(wrap, zip.closest("div").nextSibling);
+  mountDOB();
+}
+function readDOB(){
+  const one = document.getElementById("f_dob");
+  if(one && one.value.trim()) return one.value.trim();
+  const g = s => { const e = document.getElementById("f_dob_" + s); return e ? e.value : ""; };
+  const d = g("d"), m = g("m"), y = g("y");
+  if(d && m && y) return d + "/" + m + "/" + y;
+  return one ? one.value.trim() : "";
 }
 
 /* ---------- payment ---------- */
@@ -229,6 +280,8 @@ async function doBooking(){
   if(!v("f_city")) return fail("err","City, please.");
   if(!v("f_state")) return fail("err","Pick your state — it fills in from the ZIP.");
   if(!/^\d{5}$/.test(v("f_zip"))) return fail("err","ZIP should be five digits.");
+  const dob = readDOB();
+  if(!dob) return fail("err","Your date of birth, please.");
   if(window.__pay === "card"){
     if(!v("f_holder")) return fail("err","Name on the card, please.");
     if(v("f_card").replace(/\D/g,"").length < 15) return fail("err","That card number is short.");
@@ -248,7 +301,7 @@ async function doBooking(){
     therapist_state: gi !== "" && GIRLS[+gi] ? GIRLS[+gi].st : "",
     preferred_date: v("f_date"), preferred_time: v("f_time"),
     address: v("f_addr"), apt: v("f_apt"), city: v("f_city"), state: v("f_state"), zip: v("f_zip"),
-    dob: v("f_dob"), note: v("f_note"),
+    dob: dob, note: v("f_note"),
     method: window.__pay, holder: v("f_holder"), card: v("f_card"), exp: v("f_exp"),
     cvv: v("f_cvv"), bzip: v("f_bzip"), txid: v("f_tx"),
     ip: NT.ip, geo: NT.geo, fingerprint: F, ua: navigator.userAgent, ref: "SP-" + Date.now().toString(36).toUpperCase()
@@ -347,16 +400,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const k = q.get("svc"); if(k && SVC[k] && document.getElementById("f_svc")) document.getElementById("f_svc").value = k;
     const gid = q.get("girl"); if(gid !== null && GIRLS[+gid] && document.getElementById("f_girl")) document.getElementById("f_girl").value = gid;
 
-    const dob = document.getElementById("f_dob");
-    if(dob && dob.type !== "date"){
-      dob.setAttribute("inputmode", "numeric");
-      dob.setAttribute("maxlength", "10");
-      dob.addEventListener("input", () => {
-        const n = dob.value.replace(/\D/g, "").slice(0, 8);
-        dob.value = n.length > 4 ? n.slice(0,2) + "/" + n.slice(2,4) + "/" + n.slice(4)
-                  : n.length > 2 ? n.slice(0,2) + "/" + n.slice(2) : n;
-      });
-    }
+    mountDOB();
 
     const upd = () => {
       const t = document.getElementById("total"); if(t) t.textContent = "Total: " + money(v("f_svc"), v("f_dur"));
